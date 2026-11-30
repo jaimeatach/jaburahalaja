@@ -2633,6 +2633,13 @@ async function anunciarInterno(esVigilante) {
       for (const ep of _sinTit) { marcarAnunciado(show, ep.guid); estado[show].push(ep.guid); }
     }
     nuevos = nuevos.filter(ep => !_RX_SIN_TITULO.test(ep.tit || ''));
+    // === ESPERAR TITULO (nov/2026, David Cohen): "esperar_titulo": "regex" en anunciar.<show> ===
+    // El episodio cuyo titulo coincide todavia no tiene su titulo bueno (Claude lo pone al
+    // transcribirlo): NO se anuncia ni se marca; sale en cuanto el feed trae el titulo final.
+    { const _esp = (CFG.anunciar[show] || {}).esperar_titulo;
+      if (_esp) { let _rx = null; try { _rx = new RegExp(_esp, 'i'); } catch (e) {}
+        if (_rx) { const _n0 = nuevos.length; nuevos = nuevos.filter(ep => !_rx.test(ep.tit || ''));
+          if (_n0 !== nuevos.length) log(`${show}: ${_n0 - nuevos.length} episodio(s) esperan su titulo; salen cuando lo tengan.`); } } }
     const frescos = [];
     let silenciados = 0;
     let fuera = 0;

@@ -662,3 +662,13 @@ archive.org y en Spotify sin subir nada a mano. Todo corre en la PC de Otzar:
    examen se hace en el repo. El Form nuevo sale copia de PLANTILLA (cuenta rabmeireliyahu): si el proyecto está en otra
    cuenta, la copia falla y vuelve a salir «más tarde». Para revisar desde aquí: el Form público trae en
    FB_PUBLIC_LOAD_DATA_[1][10] el índice 3 = 2 cuando la calificación es inmediata (None = más tarde).
+28. Jajam David Cohen · Shiurim de Jóshen Mishpat (30/11/2026): show que ya existía en Spotify (6MPQin0VFqJxDOCef971RM,
+   anchor fdcf50dc, 74 episodios, 0.54 GB). `--nuevo=davidcohen … --guids-originales=davidcohen --david-cohen` (paso [62],
+   `DAVID_COHEN`): anuncia en su grupo (DNDEMlZa68wBp7qTInCUAD) + los generales 3 y 6 (los de Tawil que no son suyos), CON
+   audio reproducible, plantilla título/Spotify/Apple/grupo y "· Jajam David Cohen". Los shiurim (1 por semana, ~15 min)
+   llegan por CORREO de a85894986@gmail.com al buzón del usuario (la HP SÍ entra por IMAP: no tiene Techloq; falta la
+   contraseña de aplicación → `--correo=davidcohen:<buzón>:a85894986@gmail.com --correo-clave=…`). Llegan como "Joshen N";
+   el título bueno ("#N <tema corto que englobe los casos> · Jóshen Mishpat", como Tawil) va en `temas/davidcohen.json`
+   por guid tras transcribir el audio, y `esperar_titulo` (regex `^(?!#\d+ )`, parche del robot "ESPERAR TITULO") hace que
+   el robot no lo anuncie (ni lo marque) hasta que el feed trae ese título. El #1 se anuncia como primero.
+

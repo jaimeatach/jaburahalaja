@@ -1796,8 +1796,19 @@ async function mandarAudioAVarios("""),
         await __esperarConexion(90000);
         if (_rep.audio) {
           await sock.sendMessage(jid, { audio: { url: _rep.archivo }, mimetype: _rep.mime, ptt: false });"""),
+    # (nov/2026) esperar_titulo: no anunciar hasta que el feed traiga el título bueno
+    (r"""    nuevos = nuevos.filter(ep => !_RX_SIN_TITULO.test(ep.tit || ''));
+    const frescos = [];""", r"""    nuevos = nuevos.filter(ep => !_RX_SIN_TITULO.test(ep.tit || ''));
+    // === ESPERAR TITULO (nov/2026, David Cohen): "esperar_titulo": "regex" en anunciar.<show> ===
+    // El episodio cuyo titulo coincide todavia no tiene su titulo bueno (Claude lo pone al
+    // transcribirlo): NO se anuncia ni se marca; sale en cuanto el feed trae el titulo final.
+    { const _esp = (CFG.anunciar[show] || {}).esperar_titulo;
+      if (_esp) { let _rx = null; try { _rx = new RegExp(_esp, 'i'); } catch (e) {}
+        if (_rx) { const _n0 = nuevos.length; nuevos = nuevos.filter(ep => !_rx.test(ep.tit || ''));
+          if (_n0 !== nuevos.length) log(`${show}: ${_n0 - nuevos.length} episodio(s) esperan su titulo; salen cuando lo tengan.`); } } }
+    const frescos = [];"""),
 ]
-MARCAS_ROBOT = ("PARCHE LID", "AUDIO REPRODUCIBLE (nov/2026)", "MENSAJES PROGRAMADOS (nov/2026)", "en anunciar.<show> (y \"dias\": [1]", "tambien el link de la jabura", "await acortarLink(ep.link || datos.app) : '';", "VIDEO sin texto de", "van del ${_f(delGrupo[0])}", "VIDEO repetido de", "function videoComoAudio", "r.videos && contenido(m).videoMessage", "function titulosFijos(show)", "const wa = datos.whatsapp_link ||", "JABURA (sep/2026)", "const sinAudio", "if (sinAudio(show))", "const appLink", "show, app)",
+MARCAS_ROBOT = ("PARCHE LID", "ESPERAR TITULO (nov/2026, David Cohen)", "AUDIO REPRODUCIBLE (nov/2026)", "MENSAJES PROGRAMADOS (nov/2026)", "en anunciar.<show> (y \"dias\": [1]", "tambien el link de la jabura", "await acortarLink(ep.link || datos.app) : '';", "VIDEO sin texto de", "van del ${_f(delGrupo[0])}", "VIDEO repetido de", "function videoComoAudio", "r.videos && contenido(m).videoMessage", "function titulosFijos(show)", "const wa = datos.whatsapp_link ||", "JABURA (sep/2026)", "const sinAudio", "if (sinAudio(show))", "const appLink", "show, app)",
                 "function feedDeShow", "datos.link_audio", "const fuenteDe", "_porDefecto",
                 "REGISTRADO fuente de audios", "function showPorNombre", "FUENTE reconocida por nombre",
                 "groupFetchAllParticipating", "GUARDADO [${item.show", "function grupoPorNombre", "CFG.grupos_nombre", "!datos.invite && !datos.nombre", "prefijo_titulo", "yaTeniaTodos", "_deDirecto", "function sinLinks", "function tituloAnuncio", "quitar_lineas", "function normTitulo", "permitir_repetidos", "SIN AUDIO en la fuente", "function otroRobotVivo", "function rescatarDeHistorial", "carpeta, show: showPrefijo", "function armarPlantilla", "function tituloPorTema", "spotify_espera_horas", "esperar_fecha && ep.fecha", "sin pisar un rescate", "GUARDADO MEKOROT", "r.documentos && contenido(m)", "function elegirPorPalabras", "soundcloud_episodios.json", "function fechaDeNumero", "dedicatoria: dedicatoriaDe", "se relee del disco en cada corrida", "la rama de trabajo primero", "desde las 00:00 de su dia", "nada para hoy; el proximo es", "=== \"!tawil\" (oct/2026)", "tambien dentro del GRUPO FUENTE", "la cuenta sigue (#27 = (7))", "se busca tambien con el titulo corregido del tema", "temas_cache.json", "la lista del repo al dia antes de contestar", "NUNCA en Shabat ni Yom Tov", "nunca fecha futura en el archivo", "function bloqueoSagrado", "AVISOS AL ADMIN", "!reporte\" / \"!estado", "function appleCorto", "async function acortarLink", "AL FINAL el grupo de WhatsApp")
@@ -1848,7 +1859,8 @@ NOMBRES_FUENTE = {"tefila": "Clases Tefila Habitat", "jabura": "Mekorot", "nacac
 FUENTES_NUEVAS = {"nacach": "Shiurim jajam ezra nacach"}
 # nombre del Rab en el MENSAJE del anuncio, para shows cuyo feed no lo trae (van a grupos generales)
 SUFIJOS_ANUNCIO = {"efshar": "· Rab Igal Snertz", "mishlei": "· Rab Igal Snertz",
-                   "davidsohn": "· Rab Tzvi Jaim Davidsohn", "grillak": "· הרב יוחנן גרילק"}
+                   "davidsohn": "· Rab Tzvi Jaim Davidsohn", "grillak": "· הרב יוחנן גרילק",
+                   "davidcohen": "· Jajam David Cohen"}
 # reglas de título al guardar (escuchar.<show>): Isaac Credi manda "1151 Siman 639" en la
 # primera línea y luego el tema en 1-2 líneas; sale "tema1, tema2 - Sr. Isaac Credi"
 REGLAS_TITULO = {"isaaccredi": {"quitar_lineas": r"^\s*\d+\s*(siman|סימן|halaja|halajot)?\s*\d*\s*$",
@@ -6229,6 +6241,62 @@ def horario_y_piloto():
             escribir(f, json.dumps(c, ensure_ascii=False, indent=2) + "\n")
 
 
+# ── 62. --david-cohen  (30/11/2026) ───────────────────────────────────────────
+#   Jajam David Cohen · Shiurim de Jóshen Mishpat (casos actuales, ~15 min, 1 por semana). El show ya
+#   existía en Spotify (anchor fdcf50dc, 6MPQin0VFqJxDOCef971RM): se crea con --nuevo=davidcohen
+#   (rescata sus episodios con el MISMO guid: --guids-originales) y este paso deja el anuncio:
+#   su grupo + los generales 3 y 6 (los de Tawil que no son suyos), CON audio reproducible,
+#   plantilla título / Spotify / Apple / grupo y "· Jajam David Cohen" al final del título.
+#   Los audios llegan por correo (--correo=davidcohen:buzón:remitente); llegan con el nombre del
+#   archivo ("Joshen 2") y Claude les pone el título bueno ("#2 … · Jóshen Mishpat") en
+#   temas/davidcohen.json: con "esperar_titulo" el robot no los anuncia hasta que el feed lo trae.
+DAVID_COHEN = {
+    "grupo": "https://chat.whatsapp.com/DNDEMlZa68wBp7qTInCUAD",
+    "spotify": "https://open.spotify.com/show/6MPQin0VFqJxDOCef971RM",
+    "uno": "80963b3c-6045-40b6-ab83-0b1f5378f32e",        # guid del #1 (se anuncia como primero)
+}
+
+
+def david_cohen():
+    if "--david-cohen" not in sys.argv or not ROBOT:
+        return
+    paso(62, "Jajam David Cohen · Jóshen Mishpat: anuncio con audio")
+    rw = ROBOT / "config_whatsapp.json"
+    cfg = json.loads(rw.read_text(encoding="utf-8"))
+    an_todo = cfg.setdefault("anunciar", {})
+    tw = an_todo.get("tawil") or {}
+    inv_tw = tw.get("invite") if isinstance(tw.get("invite"), list) else [tw.get("invite")] if tw.get("invite") else []
+    propios_tw = [g.split("?")[0] for g in TAWIL["grupos"]]
+    generales = [g for g in inv_tw if g and g.split("?")[0] not in propios_tw]
+    an = an_todo.setdefault("davidcohen", {})
+    an["invite"] = [DAVID_COHEN["grupo"]] + [g for g in generales if g.split("?")[0] != DAVID_COHEN["grupo"]]
+    an.update({"spotify": DAVID_COHEN["spotify"], "sin_spotify": False, "sin_audio": False, "sin_whatsapp": False,
+               "whatsapp_link": DAVID_COHEN["grupo"], "link_audio": False, "idioma": "es", "pausado": False,
+               "sufijo_anuncio": "· Jajam David Cohen", "solo_ultimos": 1, "max_anuncios": 2, "en_orden": True,
+               "esperar_titulo": r"^(?!#\d+ )",
+               "plantilla": ["*{titulo}*", "*Spotify*\n{spotify}", "*Apple Podcasts*\n{apple}",
+                             "*Grupo de WhatsApp*\n{whatsapp}"]})
+    an.pop("esperando_spotify", None)
+    ok(f"davidcohen: anuncia en {len(an['invite'])} grupo(s) (su grupo + {len(generales)} generales), con audio")
+    if not VER:
+        respaldar(rw)
+        escribir(rw, json.dumps(cfg, ensure_ascii=False, indent=2) + "\n")
+    # el #1 se anuncia como primero: se quita de lo ya anunciado (el rescate lo había marcado)
+    for nombre in ("estado_anuncios.json",):
+        pe = ROBOT / nombre
+        try:
+            e = json.loads(pe.read_text(encoding="utf-8"))
+        except Exception:                                   # noqa: BLE001
+            continue
+        lst = e.get("davidcohen")
+        if isinstance(lst, list) and DAVID_COHEN["uno"] in lst:
+            e["davidcohen"] = [g for g in lst if g != DAVID_COHEN["uno"]]
+            if not VER:
+                pe.write_text(json.dumps(e, ensure_ascii=False, indent=2), encoding="utf-8")
+            ok("el #1 queda listo para anunciarse")
+    print("   → reinicia el robot para que lo tome.")
+
+
 def main():
     print("=== Instalador Otzar · jabura + nacach ===")
     print("Base:", BASE, "(prueba en seco)" if VER else "")
@@ -6296,6 +6364,7 @@ def main():
     sacar_series()
     portadas_fijas()
     horario_y_piloto()
+    david_cohen()
     drive_sammy()
     revisar_todo()
     print("\nListo." if not VER else "\nPrueba en seco terminada: no se cambió nada.")
