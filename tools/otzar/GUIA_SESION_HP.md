@@ -69,3 +69,9 @@ orden" (de 5:00 a 22:00) y "MANTENIMIENTO … listo" cada hora.
 ## Qué reportar al usuario
 Corto y en español: qué estaba caído, qué hiciste, y las últimas líneas del log que lo muestran.
 Si no estás seguro, no lo arregles: describe lo que ves y que el usuario se lo pase a la sesión de la nube.
+
+## Si necesitas más contexto
+Todo el sistema está documentado (secciones 1-28) en el CLAUDE.md del repo:
+https://raw.githubusercontent.com/jaimeatach/jaburahalaja/claude/shiurim-halachot-shabbat-vriig5/CLAUDE.md
+Léelo solo para entender; los cambios se hacen en el repo (la sesión de la nube), no en esta PC:
+lo que edites aquí a mano se pierde cuando el piloto se actualiza.
