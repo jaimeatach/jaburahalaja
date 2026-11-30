@@ -417,9 +417,22 @@ def _correr_orden(o):
     acc, args = o.get("accion"), [str(x) for x in (o.get("args") or [])]
     env = dict(os.environ, PYTHONUTF8="1", PYTHONIOENCODING="utf-8")
     def py(cmd, cwd, minutos=60):
-        r = subprocess.run(cmd, cwd=str(cwd), env=env, capture_output=True, text=True,
-                           encoding="utf-8", errors="replace", timeout=minutos * 60)
-        return f"código {r.returncode}\n{r.stdout[-60000:]}\n{r.stderr[-20000:]}"
+        # (30/11) salida a un archivo, no a un pipe: si el script abre algo que sigue vivo (robot,
+        # carga…) el pipe no se cierra y el piloto se quedaba colgado para siempre. Al pasar el
+        # tiempo se mata el árbol entero.
+        sal = BASE / "orden_salida.txt"
+        with open(sal, "w", encoding="utf-8", errors="replace") as f:
+            p = subprocess.Popen(cmd, cwd=str(cwd), env=env, stdout=f, stderr=subprocess.STDOUT)
+            try:
+                rc = p.wait(timeout=minutos * 60)
+            except subprocess.TimeoutExpired:
+                subprocess.run(f"taskkill /PID {p.pid} /T /F", shell=True, capture_output=True)
+                rc = f"cortado a los {minutos} min"
+        try:
+            txt = sal.read_text(encoding="utf-8", errors="replace")
+        except Exception:
+            txt = ""
+        return f"código {rc}\n{txt[-80000:]}"
     if acc in ("instalar", "script"):
         nombre = "instalar_otzar.py" if acc == "instalar" else os.path.basename(o.get("script", ""))
         if not nombre.endswith(".py"):
