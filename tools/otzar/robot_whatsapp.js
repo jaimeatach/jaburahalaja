@@ -2052,7 +2052,11 @@ const MANDAR_AUDIO = true;      // ponlo en false si algun dia no quieres audio 
 const SHOWS_SIN_AUDIO = ['peretz'];
 // "sin_audio": true en anunciar -> <show> hace lo mismo desde el config (la
 // jabura: el audio ya esta en el grupo, solo va el aviso).
-const sinAudio = show => SHOWS_SIN_AUDIO.includes(show) || !!((CFG.anunciar || {})[show] || {}).sin_audio;
+// === PERETZ RAPIDO (nov/2026) ===
+// "sin_audio": false en anunciar.<show> manda el audio aunque el show este en SHOWS_SIN_AUDIO;
+// el audio nunca se vuelve a mandar al grupo de donde salio (ahi ya esta).
+const sinAudio = show => { const _sa = ((CFG.anunciar || {})[show] || {}).sin_audio; return _sa === false ? false : (SHOWS_SIN_AUDIO.includes(show) || !!_sa); };
+const gruposConAudio = (reg, show, grupos) => { let f = null; try { f = _fuenteDe(show, reg); } catch (e) {} return grupos.filter(g => !(f && f.id && g.id === f.id)); };
 const MB_COMO_AUDIO = 16;
 const MB_MAXIMO = 100;
 const CARPETA_TEMP = path.join(__dirname, 'audio_temp');
@@ -2724,7 +2728,7 @@ async function anunciarInterno(esVigilante) {
     // Con "sin_spotify": true el show se anuncia aunque no se encuentre
     // el link exacto del episodio. Se manda el link del SHOW y el audio.
     // Sirve para catalogos viejos donde el emparejador no da.
-    const sinSpot = !!((CFG.anunciar[show] || {}).sin_spotify);
+    const sinSpot = !!((CFG.anunciar[show] || {}).sin_spotify) || !!datos.inmediato;   // "inmediato": sale ya, sin esperar a Spotify (PERETZ RAPIDO)
 
     for (const ep of deHoy) {
       // buscar el link EXACTO del episodio en Spotify
@@ -2740,7 +2744,8 @@ async function anunciarInterno(esVigilante) {
         const appLink = datos.app ? await acortarLink(ep.link || datos.app) : '';   // (nov/2026) link corto
         let texto = appLink ? `🎧 *${tituloAnuncio(show, ep.tit)}*` : `*${tituloAnuncio(show, ep.tit)}*`;
         if (appLink) texto += `\n📲 App\n${appLink}`;
-        if (spotShow) texto += appLink ? `\n🎵 Spotify\n${spotShow}` : `\n${spotShow}`;
+        const _spS = datos.inmediato ? '' : spotShow;   // inmediato: nunca el link del SHOW
+        if (_spS) texto += appLink ? `\n🎵 Spotify\n${_spS}` : `\n${_spS}`;
         // "link_audio": el link directo al mp3 (archive.org) mientras no haya Spotify
         if (datos.link_audio && ep.audio) texto += `\n🎧 Audio\n${ep.audio}`;
         if (wa && !datos.sin_whatsapp) texto += `\nWhatsapp\n${wa}`;
@@ -2748,7 +2753,7 @@ async function anunciarInterno(esVigilante) {
         {
           const _plat = await bloquePlataformas(show, ep.tit);
           texto = datos.plantilla
-            ? armarPlantilla(datos, { dedicatoria: dedicatoriaDe(show, ep.tit), titulo: tituloAnuncio(show, ep.tit), spotify: spotShow, whatsapp: datos.whatsapp_link || wa, fecha: ep.fecha || Date.now(), plataformas: _plat })
+            ? armarPlantilla(datos, { dedicatoria: dedicatoriaDe(show, ep.tit), titulo: tituloAnuncio(show, ep.tit), spotify: _spS, whatsapp: datos.whatsapp_link || wa, fecha: ep.fecha || Date.now(), plataformas: _plat })
             : conPlataformas(texto, _plat);
         }
         const grupos = gruposDeShow(reg, show);
@@ -2758,7 +2763,7 @@ async function anunciarInterno(esVigilante) {
           await new Promise(r => setTimeout(r, 1500));
         }
         if (sinAudio(show)) log(`   (${show}: sin audio adjunto, solo el mensaje)`);
-        else await mandarAudioAVarios(grupos, ep.audio, ep.tit, ep.peso);
+        else await mandarAudioAVarios(gruposConAudio(reg, show, grupos), ep.audio, ep.tit, ep.peso);
         marcarAnunciado(show, ep.guid);
         estado[show].push(ep.guid);
         enviados++;
@@ -2823,7 +2828,7 @@ async function anunciarInterno(esVigilante) {
         await new Promise(r => setTimeout(r, 1500));
       }
       if (sinAudio(show)) log(`   (${show}: sin audio adjunto, solo el mensaje)`);
-      else await mandarAudioAVarios(grupos, ep.audio, ep.tit, ep.peso);
+      else await mandarAudioAVarios(gruposConAudio(reg, show, grupos), ep.audio, ep.tit, ep.peso);
       marcarAnunciado(show, ep.guid); // se guarda YA, no al final
       estado[show].push(ep.guid);
       enviados++;

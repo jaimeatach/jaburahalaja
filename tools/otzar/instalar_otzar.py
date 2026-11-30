@@ -1807,8 +1807,23 @@ async function mandarAudioAVarios("""),
         if (_rx) { const _n0 = nuevos.length; nuevos = nuevos.filter(ep => !_rx.test(ep.tit || ''));
           if (_n0 !== nuevos.length) log(`${show}: ${_n0 - nuevos.length} episodio(s) esperan su titulo; salen cuando lo tengan.`); } } }
     const frescos = [];"""),
+    # (nov/2026) PERETZ RAPIDO: "inmediato" (sin esperar a Spotify) y audio sin repetir en el grupo fuente
+    (r"""const sinAudio = show => SHOWS_SIN_AUDIO.includes(show) || !!((CFG.anunciar || {})[show] || {}).sin_audio;
+""", r"""// === PERETZ RAPIDO (nov/2026) ===
+// "sin_audio": false en anunciar.<show> manda el audio aunque el show este en SHOWS_SIN_AUDIO;
+// el audio nunca se vuelve a mandar al grupo de donde salio (ahi ya esta).
+const sinAudio = show => { const _sa = ((CFG.anunciar || {})[show] || {}).sin_audio; return _sa === false ? false : (SHOWS_SIN_AUDIO.includes(show) || !!_sa); };
+const gruposConAudio = (reg, show, grupos) => { let f = null; try { f = _fuenteDe(show, reg); } catch (e) {} return grupos.filter(g => !(f && f.id && g.id === f.id)); };
+"""),
+    (r"""else await mandarAudioAVarios(grupos, ep.audio, ep.tit, ep.peso);""", r"""else await mandarAudioAVarios(gruposConAudio(reg, show, grupos), ep.audio, ep.tit, ep.peso);""", True),
+    (r"""const sinSpot = !!((CFG.anunciar[show] || {}).sin_spotify);""", r"""const sinSpot = !!((CFG.anunciar[show] || {}).sin_spotify) || !!datos.inmediato;   // "inmediato": sale ya, sin esperar a Spotify (PERETZ RAPIDO)"""),
+    (r"""        if (spotShow) texto += appLink ? `\n🎵 Spotify\n${spotShow}` : `\n${spotShow}`;
+""", r"""        const _spS = datos.inmediato ? '' : spotShow;   // inmediato: nunca el link del SHOW
+        if (_spS) texto += appLink ? `\n🎵 Spotify\n${_spS}` : `\n${_spS}`;
+"""),
+    (r"""titulo: tituloAnuncio(show, ep.tit), spotify: spotShow, whatsapp""", r"""titulo: tituloAnuncio(show, ep.tit), spotify: _spS, whatsapp"""),
 ]
-MARCAS_ROBOT = ("PARCHE LID", "ESPERAR TITULO (nov/2026, David Cohen)", "AUDIO REPRODUCIBLE (nov/2026)", "MENSAJES PROGRAMADOS (nov/2026)", "en anunciar.<show> (y \"dias\": [1]", "tambien el link de la jabura", "await acortarLink(ep.link || datos.app) : '';", "VIDEO sin texto de", "van del ${_f(delGrupo[0])}", "VIDEO repetido de", "function videoComoAudio", "r.videos && contenido(m).videoMessage", "function titulosFijos(show)", "const wa = datos.whatsapp_link ||", "JABURA (sep/2026)", "const sinAudio", "if (sinAudio(show))", "const appLink", "show, app)",
+MARCAS_ROBOT = ("PARCHE LID", "PERETZ RAPIDO (nov/2026)", "ESPERAR TITULO (nov/2026, David Cohen)", "AUDIO REPRODUCIBLE (nov/2026)", "MENSAJES PROGRAMADOS (nov/2026)", "en anunciar.<show> (y \"dias\": [1]", "tambien el link de la jabura", "await acortarLink(ep.link || datos.app) : '';", "VIDEO sin texto de", "van del ${_f(delGrupo[0])}", "VIDEO repetido de", "function videoComoAudio", "r.videos && contenido(m).videoMessage", "function titulosFijos(show)", "const wa = datos.whatsapp_link ||", "JABURA (sep/2026)", "const sinAudio", "if (sinAudio(show))", "const appLink", "show, app)",
                 "function feedDeShow", "datos.link_audio", "const fuenteDe", "_porDefecto",
                 "REGISTRADO fuente de audios", "function showPorNombre", "FUENTE reconocida por nombre",
                 "groupFetchAllParticipating", "GUARDADO [${item.show", "function grupoPorNombre", "CFG.grupos_nombre", "!datos.invite && !datos.nombre", "prefijo_titulo", "yaTeniaTodos", "_deDirecto", "function sinLinks", "function tituloAnuncio", "quitar_lineas", "function normTitulo", "permitir_repetidos", "SIN AUDIO en la fuente", "function otroRobotVivo", "function rescatarDeHistorial", "carpeta, show: showPrefijo", "function armarPlantilla", "function tituloPorTema", "spotify_espera_horas", "esperar_fecha && ep.fecha", "sin pisar un rescate", "GUARDADO MEKOROT", "r.documentos && contenido(m)", "function elegirPorPalabras", "soundcloud_episodios.json", "function fechaDeNumero", "dedicatoria: dedicatoriaDe", "se relee del disco en cada corrida", "la rama de trabajo primero", "desde las 00:00 de su dia", "nada para hoy; el proximo es", "=== \"!tawil\" (oct/2026)", "tambien dentro del GRUPO FUENTE", "la cuenta sigue (#27 = (7))", "se busca tambien con el titulo corregido del tema", "temas_cache.json", "la lista del repo al dia antes de contestar", "NUNCA en Shabat ni Yom Tov", "nunca fecha futura en el archivo", "function bloqueoSagrado", "AVISOS AL ADMIN", "!reporte\" / \"!estado", "function appleCorto", "async function acortarLink", "AL FINAL el grupo de WhatsApp")
@@ -6297,6 +6312,42 @@ def david_cohen():
     print("   → reinicia el robot para que lo tome.")
 
 
+# (30/11/2026, el usuario: "cuando llegue un shiur de Peretz que lo suba y lo mande a su grupo ya,
+# y que lo anuncie en 3 y 6"). Paso [63] --peretz-rapido: anunciar.peretz con "inmediato" (no espera
+# a que Spotify tome el episodio: sale en cuanto está en el feed, sin link de Spotify, nunca el del
+# show), con el audio reproducible (sin_audio false; no se repite en su grupo fuente, donde ya está)
+# y también en los generales 3 y 6 (los de Tawil que no son suyos), con el link de su grupo.
+def peretz_rapido():
+    if "--peretz-rapido" not in sys.argv or not ROBOT:
+        return
+    paso(63, "Peretz: anuncio inmediato, con audio, también en los generales 3 y 6")
+    rw = ROBOT / "config_whatsapp.json"
+    cfg = json.loads(rw.read_text(encoding="utf-8"))
+    an_todo = cfg.setdefault("anunciar", {})
+    tw = an_todo.get("tawil") or {}
+    inv_tw = tw.get("invite") if isinstance(tw.get("invite"), list) else [tw.get("invite")] if tw.get("invite") else []
+    propios_tw = [g.split("?")[0] for g in TAWIL["grupos"]]
+    generales = [g for g in inv_tw if g and g.split("?")[0] not in propios_tw]
+    an = an_todo.setdefault("peretz", {})
+    inv = an.get("invite") if isinstance(an.get("invite"), list) else [an.get("invite")] if an.get("invite") else []
+    gen_base = [g.split("?")[0] for g in generales]
+    propios = [g for g in inv if g and g.split("?")[0] not in gen_base]
+    if propios and not an.get("whatsapp_link"):
+        an["whatsapp_link"] = propios[0]
+    nuevos = propios + [g for g in generales if g.split("?")[0] not in [x.split("?")[0] for x in propios]]
+    an["invite"] = nuevos
+    an.update({"inmediato": True, "sin_audio": False, "link_audio": False, "pausado": False,
+               "plantilla": ["*{titulo}*", "*Grupo de WhatsApp*\n{whatsapp}"]})
+    ok(f"peretz: sale en cuanto está en el feed · con audio · {len(nuevos)} grupo(s) "
+       f"(los suyos {len(propios)} + generales {len(generales)})")
+    if not propios:
+        aviso("peretz: su grupo no tiene link en el config (se registró con !otzar); sigue anunciando ahí por el registro")
+    if not VER:
+        respaldar(rw)
+        escribir(rw, json.dumps(cfg, ensure_ascii=False, indent=2) + "\n")
+    print("   → reinicia el robot para que lo tome.")
+
+
 def main():
     print("=== Instalador Otzar · jabura + nacach ===")
     print("Base:", BASE, "(prueba en seco)" if VER else "")
@@ -6365,6 +6416,7 @@ def main():
     portadas_fijas()
     horario_y_piloto()
     david_cohen()
+    peretz_rapido()
     drive_sammy()
     revisar_todo()
     print("\nListo." if not VER else "\nPrueba en seco terminada: no se cambió nada.")

@@ -672,3 +672,12 @@ archive.org y en Spotify sin subir nada a mano. Todo corre en la PC de Otzar:
    por guid tras transcribir el audio, y `esperar_titulo` (regex `^(?!#\d+ )`, parche del robot "ESPERAR TITULO") hace que
    el robot no lo anuncie (ni lo marque) hasta que el feed trae ese título. El #1 se anuncia como primero.
 
+
+29. Peretz rápido (30/11/2026; el usuario: "cuando llegue un shiur de Peretz que lo suba y lo mande ya, y en 3 y 6"):
+   paso [63] `--peretz-rapido` pone en anunciar.peretz `"inmediato": true` (parche del robot "PERETZ RAPIDO": no busca
+   el episodio en Spotify, sale en cuanto el feed lo trae, sin link de Spotify y NUNCA el del show), `sin_audio: false`
+   (manda el audio reproducible; `gruposConAudio` no lo repite en su grupo fuente, donde ya está), plantilla título +
+   grupo de WhatsApp, y suma los generales 3 y 6 (los invites de Tawil que no son suyos). El piloto ya reacciona al
+   audio nuevo sin esperar los 5 min (mantenimiento rápido + anunciar): unos 3-5 min de punta a punta.
+   Sesión de Claude EN la HP (30/11): el usuario abrió una sesión local en LAPTOP-M0CDF96Q; su guía es
+   `tools/otzar/GUIA_SESION_HP.md` (revisar, reabrir, reportar; los cambios se hacen en el repo).
