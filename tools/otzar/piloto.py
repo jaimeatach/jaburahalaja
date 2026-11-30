@@ -19,6 +19,7 @@ C:\\OTZAR\\PILOTO_PAUSA.txt (o cierra la ventana). Ajustes en C:\\OTZAR\\jabura\
 import datetime as dt
 import json
 import os
+import re
 import subprocess
 import sys
 import threading
@@ -56,7 +57,16 @@ for flujo in (sys.stdout, sys.stderr):
         pass
 
 
+_RX_CLAVE = re.compile(r"(clave[^=\s\"']*=)[^\s\"',\]]+", re.I)
+
+
+def tapar(t):
+    """(30/11) nunca deja una contraseña en el log, en estado.txt ni en resultados/ (--correo-clave=…)."""
+    return _RX_CLAVE.sub(r"\1***", str(t))
+
+
 def log(m):
+    m = tapar(m)
     linea = f"[{time.strftime('%d/%m %H:%M:%S')}] {m}"
     print(linea, flush=True)
     try:
@@ -486,7 +496,7 @@ def distancia(a, est):
             res = f"ERROR: {e}"
         if res == "REINICIAR":
             reiniciar, res = True, "el piloto se reinicia"
-        _subir(f"resultados/{oid}.txt", f"{dt.datetime.now():%d/%m/%Y %H:%M:%S}\n{json.dumps(o, ensure_ascii=False)}\n\n{res}",
+        _subir(f"resultados/{oid}.txt", f"{dt.datetime.now():%d/%m/%Y %H:%M:%S}\n{tapar(json.dumps(o, ensure_ascii=False))}\n\n{tapar(res)}",
                f"resultado {oid}")
         d["ult_estado"] = 0                                          # estado nuevo enseguida
     return reiniciar
