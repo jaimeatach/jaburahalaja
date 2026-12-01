@@ -686,3 +686,8 @@ archive.org y en Spotify sin subir nada a mano. Todo corre en la PC de Otzar:
    `versionWaWeb()` pide la vigente con `fetchLatestWaWebVersion` (web.whatsapp.com/sw.js, client_revision; 1056643362 el
    1/12) y la pasa como `version` a makeWASocket; si no responde, `VERSION_WA_RESPALDO` [2, 3000, 1056633114] (la del
    arreglo de Baileys, PR #2944). Si vuelve un 405 que dura horas: subir VERSION_WA_RESPALDO o actualizar Baileys.
+31. Rab Abraham Beto Turquie (1/12/2026): portada nueva (la que mandó el usuario, 1400x1400) en `canales/portadas/turquie.b64`
+   (portadas_fijas, paso 59) y encabezado del feed en `canales/turquie.json` (nombre/autor "Rab Abraham Beto Turquie", paso 50,
+   `CANALES`). Paso [64] `--turquie`: anuncia en su grupo nuevo DkUNRyxCU616nAmdoNN46O (otzar es admin) + generales 3 y 6, ya no
+   en el grupo fuente "Shiurim Rab beto turquie" (de ahí se siguen tomando los audios); `inmediato` (todavía no tiene show en
+   Spotify), con audio, `solo_ultimos` 2; prefijo de los títulos nuevos "Rab Abraham Beto Turquie ·" (los publicados no se tocan).

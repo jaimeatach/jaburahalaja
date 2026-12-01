@@ -1986,12 +1986,12 @@ REGLAS_TITULO = {"isaaccredi": {"quitar_lineas": r"^\s*\d+\s*(siman|סימן|hal
                                "unir_lineas": ", ", "sufijo_titulo": "- Sr. Isaac Credi"}}
 # nombre del Rab al frente del titulo (va a grupos generales)
 PREFIJOS = {"tefila": "Rab Tofi Cherem ·", "nacach": "Rab Ezra Nacach ·", "efshar": "Rab Igal Snertz ·", "credi": "David Credi ·",
-            "hilu": "Rab Joshua Hilu ·", "ofirmalka": "הרב אופיר מלכא ·", "turquie": "Rab Beto Turquie ·"}
+            "hilu": "Rab Joshua Hilu ·", "ofirmalka": "הרב אופיר מלכא ·", "turquie": "Rab Abraham Beto Turquie ·"}
 # shows que NO van a cierto grupo general (vacío: todos van al 6 y al 3)
 SIN_GRUPO = {}
 TITULOS_DEFECTO = {"tefila": "Clase de Tefilá · Rab Tofi Cherem", "hilu": "Shiur · Rab Joshua Hilu", "nacach": "Shiur · Rab Ezra Nacach",
                    "efshar": "Shiur · Rab Igal Snertz", "ofirmalka": "הרב אופיר מלכא · שיעור", "credi": "Shiur · David Credi",
-                   "isaaccredi": "Halajot Yalkut Yosef - Sr. Isaac Credi", "turquie": "Shiur · Rab Beto Turquie"}
+                   "isaaccredi": "Halajot Yalkut Yosef - Sr. Isaac Credi", "turquie": "Shiur · Rab Abraham Beto Turquie"}
 FEED_JABURA = "https://raw.githubusercontent.com/jaimeatach/jaburahalaja/main/feed.xml"
 
 
@@ -5146,7 +5146,7 @@ def pausar_anuncio():
 #   la PC no la "tapa" (la portada de Tawil salió con la cara en negro). Se sube al repo del
 #   show con nombre fechado (Spotify solo vuelve a bajar la foto si cambia la URL) y queda en
 #   config.json → "canal"; mantenimiento.py (canal_feed) lo vuelve a poner en el feed siempre.
-CANALES = ["tawil", "credi", "grillak"]
+CANALES = ["tawil", "credi", "grillak", "turquie"]
 
 
 def canales_shows():
@@ -6452,6 +6452,44 @@ def peretz_rapido():
     print("   → reinicia el robot para que lo tome.")
 
 
+# (1/12/2026, el usuario: "pon esta foto de portada en turquie, el nombre Rab Abraham Beto Turquie,
+# este es el grupo …DkUNRyxCU616nAmdoNN46O (otzar ya es admin), ahí se mandarán los shiurim y al de
+# 3 y 6"). Paso [64] --turquie: anuncia en ESE grupo + los generales 3 y 6 (ya no en su grupo fuente
+# "Shiurim Rab beto turquie", de donde se siguen tomando los audios), inmediato (no tiene show de
+# Spotify todavía: sin link de Spotify, nunca el del show), con el audio reproducible, solo lo nuevo.
+# La portada y el nombre del podcast van por canales/turquie.json (paso 50) y portadas_fijas (59).
+TURQUIE = {"grupo": "https://chat.whatsapp.com/DkUNRyxCU616nAmdoNN46O", "nombre": "Rab Abraham Beto Turquie"}
+
+
+def turquie():
+    if "--turquie" not in sys.argv or not ROBOT:
+        return
+    paso(64, "Rab Abraham Beto Turquie: su grupo de anuncios + 3 y 6, con audio")
+    rw = ROBOT / "config_whatsapp.json"
+    cfg = json.loads(rw.read_text(encoding="utf-8"))
+    an_todo = cfg.setdefault("anunciar", {})
+    tw = an_todo.get("tawil") or {}
+    inv_tw = tw.get("invite") if isinstance(tw.get("invite"), list) else [tw.get("invite")] if tw.get("invite") else []
+    propios_tw = [g.split("?")[0] for g in TAWIL["grupos"]]
+    generales = [g for g in inv_tw if g and g.split("?")[0] not in propios_tw]
+    an = an_todo.setdefault("turquie", {})
+    an["invite"] = [TURQUIE["grupo"]] + [g for g in generales if g.split("?")[0] != TURQUIE["grupo"]]
+    an.update({"whatsapp_link": TURQUIE["grupo"], "inmediato": True, "sin_audio": False, "sin_whatsapp": False,
+               "link_audio": False, "pausado": False, "idioma": "es", "solo_ultimos": 2, "max_anuncios": 2,
+               "sufijo_anuncio": "",
+               "plantilla": ["*{titulo}*", "*Grupo de WhatsApp*\n{whatsapp}"]})
+    for k in ("esperando_spotify",):
+        an.pop(k, None)
+    esc = (cfg.get("escuchar") or {}).get("turquie")
+    if isinstance(esc, dict):
+        esc["prefijo_titulo"] = PREFIJOS["turquie"]
+    ok(f"turquie: anuncia en {len(an['invite'])} grupo(s) (el suyo + {len(generales)} generales), con audio, sin esperar a Spotify")
+    if not VER:
+        respaldar(rw)
+        escribir(rw, json.dumps(cfg, ensure_ascii=False, indent=2) + "\n")
+    print("   → reinicia el robot para que lo tome (el robot tiene que estar en el grupo nuevo).")
+
+
 def main():
     print("=== Instalador Otzar · jabura + nacach ===")
     print("Base:", BASE, "(prueba en seco)" if VER else "")
@@ -6521,6 +6559,7 @@ def main():
     horario_y_piloto()
     david_cohen()
     peretz_rapido()
+    turquie()
     drive_sammy()
     revisar_todo()
     print("\nListo." if not VER else "\nPrueba en seco terminada: no se cambió nada.")
