@@ -6494,6 +6494,48 @@ def turquie():
     print("   → reinicia el robot para que lo tome (el robot tiene que estar en el grupo nuevo).")
 
 
+# (1/12/2026) Paso [65] --github-hosting=<show>: archive.org marcó como spam las subidas de
+# rab-davidcohen ("appears to be spam", 503). Plan B (el usuario: "está bueno el plan B"): los mp3 del
+# show van al repo del show (audios/, GitHub Pages) con tools/otzar/podcast_bot_github.py, que queda
+# como podcast_bot.py del show (el original en podcast_bot.py.archive). Lo corre aquí una vez (sube lo
+# que falte y arma el feed); después mantenimiento.py lo corre como a cualquier show. Va ANTES de
+# --guids-originales (que les devuelve su ID de Spotify y los marca como ya anunciados).
+def github_hosting():
+    v = next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--github-hosting=")), "")
+    for show in [x.strip().lower() for x in v.split(",") if x.strip()]:
+        d = BASE / show
+        if not (d / "config.json").exists():
+            aviso(f"{show}: no existe {d}")
+            continue
+        paso(65, f"{show}: los audios en GitHub (archive.org lo bloqueó)")
+        bot = d / "podcast_bot.py"
+        nuevo = d / "podcast_bot_github.tmp"
+        if not bajar("otzar/podcast_bot_github.py", nuevo):
+            aviso("no pude bajar podcast_bot_github.py")
+            continue
+        if VER:
+            continue
+        txt = bot.read_text(encoding="utf-8", errors="replace") if bot.exists() else ""
+        if "PODCAST BOT con los audios en GITHUB" not in txt and bot.exists():
+            archivo = d / "podcast_bot.py.archive"
+            if not archivo.exists():
+                shutil.copy2(bot, archivo)
+                ok("el podcast_bot.py de archive.org quedó en podcast_bot.py.archive")
+        shutil.move(str(nuevo), str(bot))
+        c = json.loads((d / "config.json").read_text(encoding="utf-8"))
+        if c.get("hosting") != "github":
+            c["hosting"] = "github"
+            respaldar(d / "config.json")
+            escribir(d / "config.json", json.dumps(c, ensure_ascii=False, indent=2) + "\n")
+        print("   --- podcast_bot.py (sube a GitHub lo que falte y arma el feed) ---", flush=True)
+        env = dict(os.environ, PYTHONIOENCODING="utf-8", PYTHONUTF8="1")
+        r = subprocess.run([sys.executable, "podcast_bot.py"], cwd=str(d), env=env)
+        if r.returncode == 0:
+            ok(f"{show}: audios en GitHub y feed armado")
+        else:
+            aviso(f"{show}: podcast_bot.py terminó con error (vuelve a correr el paso: sigue donde se quedó)")
+
+
 def main():
     print("=== Instalador Otzar · jabura + nacach ===")
     print("Base:", BASE, "(prueba en seco)" if VER else "")
@@ -6554,6 +6596,7 @@ def main():
     quitar_grupo()
     grupo_extra()
     youtube_nuevo()
+    github_hosting()
     guids_originales_flag()
     plataformas_links()
     anunciar_en()

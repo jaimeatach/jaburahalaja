@@ -693,3 +693,9 @@ archive.org y en Spotify sin subir nada a mano. Todo corre en la PC de Otzar:
    Spotify), con audio, `solo_ultimos` 2; prefijo de los títulos nuevos "Rab Abraham Beto Turquie ·" (los publicados no se tocan).
    Spotify del show (1/12, tarde): 3o3vmwUe7w235sAJVoZCUH (lo dio de alta con nuestro feed): el paso [64] ya no va `inmediato`,
    sale con el link del EPISODIO (+ Apple cuando lo tenga, + grupo). Apple: pendiente que el usuario mande el link.
+32. David Cohen en GitHub (1/12/2026, plan B): archive.org rechazó las subidas de `rab-davidcohen` ("appears to be spam",
+   503; el usuario escribió a info@archive.org). No se intenta otro ítem (podría bloquear la cuenta de todos los shows).
+   Paso [65] `--github-hosting=davidcohen`: pone `tools/otzar/podcast_bot_github.py` como podcast_bot.py del show (el de
+   archive.org queda en podcast_bot.py.archive; config `hosting: github`): audios nuevos (correo) → mp3 → `audios/` del repo
+   del show (Pages) → feed.xml (op3 + github.io). Corre antes de `--guids-originales` (IDs de Spotify + los rescatados como
+   ya anunciados) y de `--david-cohen` (el #1 se anuncia). Si archive.org lo desbloquea: volver a poner podcast_bot.py.archive.
