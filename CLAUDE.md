@@ -691,3 +691,5 @@ archive.org y en Spotify sin subir nada a mano. Todo corre en la PC de Otzar:
    `CANALES`). Paso [64] `--turquie`: anuncia en su grupo nuevo DkUNRyxCU616nAmdoNN46O (otzar es admin) + generales 3 y 6, ya no
    en el grupo fuente "Shiurim Rab beto turquie" (de ahí se siguen tomando los audios); `inmediato` (todavía no tiene show en
    Spotify), con audio, `solo_ultimos` 2; prefijo de los títulos nuevos "Rab Abraham Beto Turquie ·" (los publicados no se tocan).
+   Spotify del show (1/12, tarde): 3o3vmwUe7w235sAJVoZCUH (lo dio de alta con nuestro feed): el paso [64] ya no va `inmediato`,
+   sale con el link del EPISODIO (+ Apple cuando lo tenga, + grupo). Apple: pendiente que el usuario mande el link.
