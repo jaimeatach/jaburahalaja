@@ -1822,8 +1822,47 @@ const gruposConAudio = (reg, show, grupos) => { let f = null; try { f = _fuenteD
         if (_spS) texto += appLink ? `\n🎵 Spotify\n${_spS}` : `\n${_spS}`;
 """),
     (r"""titulo: tituloAnuncio(show, ep.tit), spotify: spotShow, whatsapp""", r"""titulo: tituloAnuncio(show, ep.tit), spotify: _spS, whatsapp"""),
+    # (dic/2026) VERSION WA WEB: WhatsApp rechazaba con 405 la versión vieja de Baileys
+    (r"""async function conectar() {
+  reconectando = false;
+""", r"""// === VERSION WA WEB (dic/2026) ===
+// El 30/11/2026 WhatsApp empezo a rechazar con 405 la version de WhatsApp Web que trae Baileys
+// 7.0.0-rc14 (2.3000.1043857760). Antes de conectar se pide la version vigente a web.whatsapp.com
+// (funcion de Baileys); si no responde, se usa la de respaldo (la del arreglo de Baileys del 1/12).
+const VERSION_WA_RESPALDO = [2, 3000, 1056633114];
+let _versionWa = null;
+async function versionWaWeb() {
+  try {
+    const f = _B.fetchLatestWaWebVersion;
+    if (typeof f === 'function') {
+      const r = await Promise.race([f({}), new Promise(res => setTimeout(() => res(null), 10000))]);
+      if (r && r.isLatest && Array.isArray(r.version) && r.version[2] >= VERSION_WA_RESPALDO[2]) {
+        if (!_versionWa || _versionWa.join('.') !== r.version.join('.')) log('WhatsApp Web vigente: ' + r.version.join('.'));
+        _versionWa = r.version; return r.version;
+      }
+    }
+  } catch (e) {}
+  if (_versionWa) return _versionWa;
+  log('WhatsApp Web: uso la version de respaldo ' + VERSION_WA_RESPALDO.join('.'));
+  return VERSION_WA_RESPALDO;
+}
+
+async function conectar() {
+  reconectando = false;
+"""),
+    (r"""  sock = makeWASocket({
+    auth: state,
+""", r"""  const _ver = await versionWaWeb();   // VERSION WA WEB (dic/2026): sin esto, 405
+  sock = makeWASocket({
+    version: _ver,
+    auth: state,
+"""),
+    (r"""        log('*** Casi siempre es un freno temporal por muchos reintentos seguidos.');
+""", r"""        log('*** Si dura horas: WhatsApp cambio de version y hay que actualizar VERSION_WA_RESPALDO (avisale a Claude).');
+        log('*** Casi siempre es un freno temporal por muchos reintentos seguidos.');
+"""),
 ]
-MARCAS_ROBOT = ("PARCHE LID", "PERETZ RAPIDO (nov/2026)", "ESPERAR TITULO (nov/2026, David Cohen)", "AUDIO REPRODUCIBLE (nov/2026)", "MENSAJES PROGRAMADOS (nov/2026)", "en anunciar.<show> (y \"dias\": [1]", "tambien el link de la jabura", "await acortarLink(ep.link || datos.app) : '';", "VIDEO sin texto de", "van del ${_f(delGrupo[0])}", "VIDEO repetido de", "function videoComoAudio", "r.videos && contenido(m).videoMessage", "function titulosFijos(show)", "const wa = datos.whatsapp_link ||", "JABURA (sep/2026)", "const sinAudio", "if (sinAudio(show))", "const appLink", "show, app)",
+MARCAS_ROBOT = ("PARCHE LID", "VERSION WA WEB (dic/2026)", "PERETZ RAPIDO (nov/2026)", "ESPERAR TITULO (nov/2026, David Cohen)", "AUDIO REPRODUCIBLE (nov/2026)", "MENSAJES PROGRAMADOS (nov/2026)", "en anunciar.<show> (y \"dias\": [1]", "tambien el link de la jabura", "await acortarLink(ep.link || datos.app) : '';", "VIDEO sin texto de", "van del ${_f(delGrupo[0])}", "VIDEO repetido de", "function videoComoAudio", "r.videos && contenido(m).videoMessage", "function titulosFijos(show)", "const wa = datos.whatsapp_link ||", "JABURA (sep/2026)", "const sinAudio", "if (sinAudio(show))", "const appLink", "show, app)",
                 "function feedDeShow", "datos.link_audio", "const fuenteDe", "_porDefecto",
                 "REGISTRADO fuente de audios", "function showPorNombre", "FUENTE reconocida por nombre",
                 "groupFetchAllParticipating", "GUARDADO [${item.show", "function grupoPorNombre", "CFG.grupos_nombre", "!datos.invite && !datos.nombre", "prefijo_titulo", "yaTeniaTodos", "_deDirecto", "function sinLinks", "function tituloAnuncio", "quitar_lineas", "function normTitulo", "permitir_repetidos", "SIN AUDIO en la fuente", "function otroRobotVivo", "function rescatarDeHistorial", "carpeta, show: showPrefijo", "function armarPlantilla", "function tituloPorTema", "spotify_espera_horas", "esperar_fecha && ep.fecha", "sin pisar un rescate", "GUARDADO MEKOROT", "r.documentos && contenido(m)", "function elegirPorPalabras", "soundcloud_episodios.json", "function fechaDeNumero", "dedicatoria: dedicatoriaDe", "se relee del disco en cada corrida", "la rama de trabajo primero", "desde las 00:00 de su dia", "nada para hoy; el proximo es", "=== \"!tawil\" (oct/2026)", "tambien dentro del GRUPO FUENTE", "la cuenta sigue (#27 = (7))", "se busca tambien con el titulo corregido del tema", "temas_cache.json", "la lista del repo al dia antes de contestar", "NUNCA en Shabat ni Yom Tov", "nunca fecha futura en el archivo", "function bloqueoSagrado", "AVISOS AL ADMIN", "!reporte\" / \"!estado", "function appleCorto", "async function acortarLink", "AL FINAL el grupo de WhatsApp")

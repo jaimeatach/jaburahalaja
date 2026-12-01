@@ -681,3 +681,8 @@ archive.org y en Spotify sin subir nada a mano. Todo corre en la PC de Otzar:
    audio nuevo sin esperar los 5 min (mantenimiento rápido + anunciar): unos 3-5 min de punta a punta.
    Sesión de Claude EN la HP (30/11): el usuario abrió una sesión local en LAPTOP-M0CDF96Q; su guía es
    `tools/otzar/GUIA_SESION_HP.md` (revisar, reabrir, reportar; los cambios se hacen en el repo).
+30. Error 405 (1/12/2026): desde las ~20:00 del 30/11 WhatsApp rechazaba con 405 la versión de WhatsApp Web que trae
+   Baileys 7.0.0-rc14 (2.3000.1043857760; rc14 es la última en npm). Parche del robot "VERSION WA WEB (dic/2026)":
+   `versionWaWeb()` pide la vigente con `fetchLatestWaWebVersion` (web.whatsapp.com/sw.js, client_revision; 1056643362 el
+   1/12) y la pasa como `version` a makeWASocket; si no responde, `VERSION_WA_RESPALDO` [2, 3000, 1056633114] (la del
+   arreglo de Baileys, PR #2944). Si vuelve un 405 que dura horas: subir VERSION_WA_RESPALDO o actualizar Baileys.

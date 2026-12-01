@@ -209,6 +209,28 @@ let listo = false;
 let reconectando = false;
 let intentosReconexion = 0;
 
+// === VERSION WA WEB (dic/2026) ===
+// El 30/11/2026 WhatsApp empezo a rechazar con 405 la version de WhatsApp Web que trae Baileys
+// 7.0.0-rc14 (2.3000.1043857760). Antes de conectar se pide la version vigente a web.whatsapp.com
+// (funcion de Baileys); si no responde, se usa la de respaldo (la del arreglo de Baileys del 1/12).
+const VERSION_WA_RESPALDO = [2, 3000, 1056633114];
+let _versionWa = null;
+async function versionWaWeb() {
+  try {
+    const f = _B.fetchLatestWaWebVersion;
+    if (typeof f === 'function') {
+      const r = await Promise.race([f({}), new Promise(res => setTimeout(() => res(null), 10000))]);
+      if (r && r.isLatest && Array.isArray(r.version) && r.version[2] >= VERSION_WA_RESPALDO[2]) {
+        if (!_versionWa || _versionWa.join('.') !== r.version.join('.')) log('WhatsApp Web vigente: ' + r.version.join('.'));
+        _versionWa = r.version; return r.version;
+      }
+    }
+  } catch (e) {}
+  if (_versionWa) return _versionWa;
+  log('WhatsApp Web: uso la version de respaldo ' + VERSION_WA_RESPALDO.join('.'));
+  return VERSION_WA_RESPALDO;
+}
+
 async function conectar() {
   reconectando = false;
   // cerrar el socket anterior: si no, cada reintento deja uno vivo
@@ -219,7 +241,9 @@ async function conectar() {
     sock = null;
   }
   const { state, saveCreds } = await useMultiFileAuthState(path.join(__dirname, 'sesion_baileys'));
+  const _ver = await versionWaWeb();   // VERSION WA WEB (dic/2026): sin esto, 405
   sock = makeWASocket({
+    version: _ver,
     auth: state,
     logger: pino({ level: 'silent' }),
     syncFullHistory: false,
@@ -263,6 +287,7 @@ async function conectar() {
       }
       if (codigo === 405) {
         log('*** WhatsApp rechazo la conexion (405).');
+        log('*** Si dura horas: WhatsApp cambio de version y hay que actualizar VERSION_WA_RESPALDO (avisale a Claude).');
         log('*** Casi siempre es un freno temporal por muchos reintentos seguidos.');
         log('*** QUE HACER: (1) cierra el robot, (2) espera 20-30 minutos,');
         log('*** (3) vuelve a arrancarlo. Si insiste, renombra la carpeta');
