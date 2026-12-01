@@ -1861,8 +1861,73 @@ async function conectar() {
 """, r"""        log('*** Si dura horas: WhatsApp cambio de version y hay que actualizar VERSION_WA_RESPALDO (avisale a Claude).');
         log('*** Casi siempre es un freno temporal por muchos reintentos seguidos.');
 """),
+    # (dic/2026) DIAGNOSTICO MENSAJES: el robot mandaba pero no recibia; log de comandos, eventos y avisos de Baileys
+    (r"""    logger: pino({ level: 'silent' }),
+""", r"""    logger: loggerBaileys(),   // DIAGNOSTICO MENSAJES (dic/2026): avisos de Baileys a baileys.log
+"""),
+    (r"""async function conectar() {
+  reconectando = false;
+""", r"""// === DIAGNOSTICO MENSAJES (dic/2026) ===
+// Tras el arreglo del 405 el robot mandaba pero no recibia (no contestaba !estado, anclas.json quieto).
+// Baileys iba en silencio: sus avisos (mensajes que no puede descifrar, reintentos) van ahora a
+// baileys.log (nivel "baileys_log" del config, "warn" por omision), y cada 10 min el log dice cuantos
+// eventos llegaron. Cada "!comando" recibido y cada mensaje sin descifrar se escriben en el log.
+let _logBaileys = null;
+function loggerBaileys() {
+  if (_logBaileys) return _logBaileys;
+  try {
+    const f = path.join(__dirname, 'baileys.log');
+    try { if (fs.statSync(f).size > 20 * 1048576) fs.renameSync(f, f + '.viejo'); } catch (e) {}
+    _logBaileys = pino({ level: CFG.baileys_log || 'warn' }, pino.destination({ dest: f, sync: false }));
+  } catch (e) { _logBaileys = pino({ level: 'silent' }); }
+  return _logBaileys;
+}
+const _cuentaEv = {};
+setInterval(() => {
+  const r = Object.entries(_cuentaEv).map(([k, v]) => `${k}=${v}`).join(' · ');
+  log('EVENTOS (10 min): ' + (r || 'NINGUNO (WhatsApp no esta mandando nada al robot)'));
+  for (const k of Object.keys(_cuentaEv)) delete _cuentaEv[k];
+}, 10 * 60000);
+
+async function conectar() {
+  reconectando = false;
+"""),
+    (r"""  sock.ev.on('creds.update', saveCreds);
+""", r"""  sock.ev.on('creds.update', saveCreds);
+  // DIAGNOSTICO MENSAJES: cuenta todo lo que llega de WhatsApp
+  try {
+    sock.ev.process(async (evs) => {
+      for (const [k, v] of Object.entries(evs)) {
+        const n = Array.isArray(v) ? v.length : (v && Array.isArray(v.messages) ? v.messages.length : 1);
+        const kk = k === 'messages.upsert' && v && v.type ? `${k}(${v.type})` : k;
+        _cuentaEv[kk] = (_cuentaEv[kk] || 0) + n;
+      }
+    });
+  } catch (e) { log('DIAGNOSTICO: no pude contar eventos: ' + (e.message || e)); }
+"""),
+    (r"""  sock.ev.on('messages.upsert', async ({ messages, type }) => {
+    if (type !== 'notify' && type !== 'append') return;
+    for (const m of messages) anclar(m);
+""", r"""  sock.ev.on('messages.upsert', async ({ messages, type }) => {
+    // DIAGNOSTICO MENSAJES: comandos y mensajes sin descifrar quedan en el log
+    for (const m of messages || []) {
+      try {
+        const k = m.key || {};
+        const alt = [k.remoteJidAlt, k.senderPn, k.participantAlt, k.participantPn].filter(Boolean).join(',');
+        const t = String(textoDe(m) || '').trim();
+        if (m.messageStubType && !m.message) log(`SIN DESCIFRAR (${type}) de ${k.remoteJid}${alt ? ' [' + alt + ']' : ''}: stub ${m.messageStubType} ${JSON.stringify(m.messageStubParameters || [])}`);
+        else if (t.startsWith('!')) log(`COMANDO recibido (${type}) de ${k.remoteJid}${alt ? ' [' + alt + ']' : ''}${k.fromMe ? ' (mio)' : ''}: "${t.slice(0, 60)}"`);
+      } catch (e) {}
+    }
+    if (type !== 'notify' && type !== 'append') return;
+    for (const m of messages) anclar(m);
+"""),
+    (r"""      const resp = async t => { try { await sock.sendMessage(jid, { text: t }); } catch (e) {} };
+""", r"""      const resp = async t => { try { await sock.sendMessage(jid, { text: t }); } catch (e) { log(`No pude contestar !${orden} a ${jid}: ` + (e.message || e)); } };
+      log(`!${orden} de ${jid} (reportes van a ${(reg['admin:reporte'] || {}).id || 'nadie'})`);
+"""),
 ]
-MARCAS_ROBOT = ("PARCHE LID", "VERSION WA WEB (dic/2026)", "PERETZ RAPIDO (nov/2026)", "ESPERAR TITULO (nov/2026, David Cohen)", "AUDIO REPRODUCIBLE (nov/2026)", "MENSAJES PROGRAMADOS (nov/2026)", "en anunciar.<show> (y \"dias\": [1]", "tambien el link de la jabura", "await acortarLink(ep.link || datos.app) : '';", "VIDEO sin texto de", "van del ${_f(delGrupo[0])}", "VIDEO repetido de", "function videoComoAudio", "r.videos && contenido(m).videoMessage", "function titulosFijos(show)", "const wa = datos.whatsapp_link ||", "JABURA (sep/2026)", "const sinAudio", "if (sinAudio(show))", "const appLink", "show, app)",
+MARCAS_ROBOT = ("PARCHE LID", "DIAGNOSTICO MENSAJES (dic/2026)", "VERSION WA WEB (dic/2026)", "PERETZ RAPIDO (nov/2026)", "ESPERAR TITULO (nov/2026, David Cohen)", "AUDIO REPRODUCIBLE (nov/2026)", "MENSAJES PROGRAMADOS (nov/2026)", "en anunciar.<show> (y \"dias\": [1]", "tambien el link de la jabura", "await acortarLink(ep.link || datos.app) : '';", "VIDEO sin texto de", "van del ${_f(delGrupo[0])}", "VIDEO repetido de", "function videoComoAudio", "r.videos && contenido(m).videoMessage", "function titulosFijos(show)", "const wa = datos.whatsapp_link ||", "JABURA (sep/2026)", "const sinAudio", "if (sinAudio(show))", "const appLink", "show, app)",
                 "function feedDeShow", "datos.link_audio", "const fuenteDe", "_porDefecto",
                 "REGISTRADO fuente de audios", "function showPorNombre", "FUENTE reconocida por nombre",
                 "groupFetchAllParticipating", "GUARDADO [${item.show", "function grupoPorNombre", "CFG.grupos_nombre", "!datos.invite && !datos.nombre", "prefijo_titulo", "yaTeniaTodos", "_deDirecto", "function sinLinks", "function tituloAnuncio", "quitar_lineas", "function normTitulo", "permitir_repetidos", "SIN AUDIO en la fuente", "function otroRobotVivo", "function rescatarDeHistorial", "carpeta, show: showPrefijo", "function armarPlantilla", "function tituloPorTema", "spotify_espera_horas", "esperar_fecha && ep.fecha", "sin pisar un rescate", "GUARDADO MEKOROT", "r.documentos && contenido(m)", "function elegirPorPalabras", "soundcloud_episodios.json", "function fechaDeNumero", "dedicatoria: dedicatoriaDe", "se relee del disco en cada corrida", "la rama de trabajo primero", "desde las 00:00 de su dia", "nada para hoy; el proximo es", "=== \"!tawil\" (oct/2026)", "tambien dentro del GRUPO FUENTE", "la cuenta sigue (#27 = (7))", "se busca tambien con el titulo corregido del tema", "temas_cache.json", "la lista del repo al dia antes de contestar", "NUNCA en Shabat ni Yom Tov", "nunca fecha futura en el archivo", "function bloqueoSagrado", "AVISOS AL ADMIN", "!reporte\" / \"!estado", "function appleCorto", "async function acortarLink", "AL FINAL el grupo de WhatsApp")

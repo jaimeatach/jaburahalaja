@@ -231,6 +231,28 @@ async function versionWaWeb() {
   return VERSION_WA_RESPALDO;
 }
 
+// === DIAGNOSTICO MENSAJES (dic/2026) ===
+// Tras el arreglo del 405 el robot mandaba pero no recibia (no contestaba !estado, anclas.json quieto).
+// Baileys iba en silencio: sus avisos (mensajes que no puede descifrar, reintentos) van ahora a
+// baileys.log (nivel "baileys_log" del config, "warn" por omision), y cada 10 min el log dice cuantos
+// eventos llegaron. Cada "!comando" recibido y cada mensaje sin descifrar se escriben en el log.
+let _logBaileys = null;
+function loggerBaileys() {
+  if (_logBaileys) return _logBaileys;
+  try {
+    const f = path.join(__dirname, 'baileys.log');
+    try { if (fs.statSync(f).size > 20 * 1048576) fs.renameSync(f, f + '.viejo'); } catch (e) {}
+    _logBaileys = pino({ level: CFG.baileys_log || 'warn' }, pino.destination({ dest: f, sync: false }));
+  } catch (e) { _logBaileys = pino({ level: 'silent' }); }
+  return _logBaileys;
+}
+const _cuentaEv = {};
+setInterval(() => {
+  const r = Object.entries(_cuentaEv).map(([k, v]) => `${k}=${v}`).join(' · ');
+  log('EVENTOS (10 min): ' + (r || 'NINGUNO (WhatsApp no esta mandando nada al robot)'));
+  for (const k of Object.keys(_cuentaEv)) delete _cuentaEv[k];
+}, 10 * 60000);
+
 async function conectar() {
   reconectando = false;
   // cerrar el socket anterior: si no, cada reintento deja uno vivo
@@ -245,12 +267,22 @@ async function conectar() {
   sock = makeWASocket({
     version: _ver,
     auth: state,
-    logger: pino({ level: 'silent' }),
+    logger: loggerBaileys(),   // DIAGNOSTICO MENSAJES (dic/2026): avisos de Baileys a baileys.log
     syncFullHistory: false,
     markOnlineOnConnect: false
   });
 
   sock.ev.on('creds.update', saveCreds);
+  // DIAGNOSTICO MENSAJES: cuenta todo lo que llega de WhatsApp
+  try {
+    sock.ev.process(async (evs) => {
+      for (const [k, v] of Object.entries(evs)) {
+        const n = Array.isArray(v) ? v.length : (v && Array.isArray(v.messages) ? v.messages.length : 1);
+        const kk = k === 'messages.upsert' && v && v.type ? `${k}(${v.type})` : k;
+        _cuentaEv[kk] = (_cuentaEv[kk] || 0) + n;
+      }
+    });
+  } catch (e) { log('DIAGNOSTICO: no pude contar eventos: ' + (e.message || e)); }
 
   sock.ev.on('connection.update', async (u) => {
     const { connection, lastDisconnect, qr } = u;
@@ -321,6 +353,16 @@ async function conectar() {
   });
 
   sock.ev.on('messages.upsert', async ({ messages, type }) => {
+    // DIAGNOSTICO MENSAJES: comandos y mensajes sin descifrar quedan en el log
+    for (const m of messages || []) {
+      try {
+        const k = m.key || {};
+        const alt = [k.remoteJidAlt, k.senderPn, k.participantAlt, k.participantPn].filter(Boolean).join(',');
+        const t = String(textoDe(m) || '').trim();
+        if (m.messageStubType && !m.message) log(`SIN DESCIFRAR (${type}) de ${k.remoteJid}${alt ? ' [' + alt + ']' : ''}: stub ${m.messageStubType} ${JSON.stringify(m.messageStubParameters || [])}`);
+        else if (t.startsWith('!')) log(`COMANDO recibido (${type}) de ${k.remoteJid}${alt ? ' [' + alt + ']' : ''}${k.fromMe ? ' (mio)' : ''}: "${t.slice(0, 60)}"`);
+      } catch (e) {}
+    }
     if (type !== 'notify' && type !== 'append') return;
     for (const m of messages) anclar(m);
     for (const m of messages) {
@@ -1361,7 +1403,8 @@ async function procesarMensaje(m) {
       const orden = _ma[1].toLowerCase();
       const reg = leerRegistro();
       const adm = reg['admin:reporte'];
-      const resp = async t => { try { await sock.sendMessage(jid, { text: t }); } catch (e) {} };
+      const resp = async t => { try { await sock.sendMessage(jid, { text: t }); } catch (e) { log(`No pude contestar !${orden} a ${jid}: ` + (e.message || e)); } };
+      log(`!${orden} de ${jid} (reportes van a ${(reg['admin:reporte'] || {}).id || 'nadie'})`);
       const PAUSA_PILOTO = path.join('C:\\OTZAR', 'PILOTO_PAUSA.txt');
       if (orden === 'reporte') {
         if (adm && adm.id && adm.id !== jid) { await resp('❌ Los reportes ya van a otro chat.'); return; }
