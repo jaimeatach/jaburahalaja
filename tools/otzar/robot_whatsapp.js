@@ -247,6 +247,20 @@ function loggerBaileys() {
   return _logBaileys;
 }
 const _cuentaEv = {};
+// === RECIBIR EN VIVO (dic/2026) ===
+// Desde el arreglo del 405 el robot solo recibia lo de "mientras estuvo fuera" (append) al reconectar
+// y nada en vivo (notify): los audios de los grupos se quedaban sin bajar. Va en linea y, si pasan
+// "reconectar_min" (30) minutos conectado sin un solo mensaje en vivo, se reconecta: al volver,
+// WhatsApp le entrega lo pendiente. Nunca en medio de un anuncio.
+let _ultimoEnVivo = Date.now();
+setInterval(() => {
+  const min = Number(CFG.reconectar_min || 30);
+  if (!min || !sock || !listo || (typeof anunciando !== 'undefined' && anunciando) || (typeof ocupado !== 'undefined' && ocupado)) return;
+  if (Date.now() - _ultimoEnVivo < min * 60000) return;
+  log(`RECIBIR: ${min} min sin mensajes en vivo; me reconecto para que WhatsApp entregue lo pendiente.`);
+  _ultimoEnVivo = Date.now();
+  try { sock.end(new Error('reconexion para recibir')); } catch (e) {}
+}, 60000);
 setInterval(() => {
   const r = Object.entries(_cuentaEv).map(([k, v]) => `${k}=${v}`).join(' · ');
   log('EVENTOS (10 min): ' + (r || 'NINGUNO (WhatsApp no esta mandando nada al robot)'));
@@ -269,7 +283,7 @@ async function conectar() {
     auth: state,
     logger: loggerBaileys(),   // DIAGNOSTICO MENSAJES (dic/2026): avisos de Baileys a baileys.log
     syncFullHistory: false,
-    markOnlineOnConnect: false
+    markOnlineOnConnect: CFG.en_linea !== false   // RECIBIR EN VIVO (dic/2026): en linea, WhatsApp manda los mensajes al momento
   });
 
   sock.ev.on('creds.update', saveCreds);
@@ -280,6 +294,7 @@ async function conectar() {
         const n = Array.isArray(v) ? v.length : (v && Array.isArray(v.messages) ? v.messages.length : 1);
         const kk = k === 'messages.upsert' && v && v.type ? `${k}(${v.type})` : k;
         _cuentaEv[kk] = (_cuentaEv[kk] || 0) + n;
+        if (kk === 'messages.upsert(notify)') _ultimoEnVivo = Date.now();
       }
     });
   } catch (e) { log('DIAGNOSTICO: no pude contar eventos: ' + (e.message || e)); }

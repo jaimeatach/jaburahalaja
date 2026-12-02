@@ -699,3 +699,7 @@ archive.org y en Spotify sin subir nada a mano. Todo corre en la PC de Otzar:
    archive.org queda en podcast_bot.py.archive; config `hosting: github`): audios nuevos (correo) → mp3 → `audios/` del repo
    del show (Pages) → feed.xml (op3 + github.io). Corre antes de `--guids-originales` (IDs de Spotify + los rescatados como
    ya anunciados) y de `--david-cohen` (el #1 se anuncia). Si archive.org lo desbloquea: volver a poner podcast_bot.py.archive.
+33. Recibir en vivo (1/12/2026): con la versión nueva de WhatsApp Web el robot solo recibía al reconectar (`append`) y
+   nada en vivo (`notify`: EVENTOS sin messages.upsert(notify), solo recibos). Parche "RECIBIR EN VIVO (dic/2026)":
+   `markOnlineOnConnect` en true (`"en_linea": false` en el config lo apaga) y, si pasan `reconectar_min` (30) minutos
+   conectado sin un mensaje en vivo, se reconecta (nunca a media corrida de anuncio): al volver, WhatsApp entrega lo pendiente.
