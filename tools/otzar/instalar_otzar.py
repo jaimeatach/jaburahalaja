@@ -1951,8 +1951,10 @@ setInterval(() => {
   try { sock.end(new Error('reconexion para recibir')); } catch (e) {}
 }, 60000);
 """),
+    # (2/12/2026) reconectar cada 10 min por omisión (antes 30)
+    (r"""const min = Number(CFG.reconectar_min || 30);""", r"""const min = Number(CFG.reconectar_min || 10);   // (2/12) antes 30"""),
 ]
-MARCAS_ROBOT = ("PARCHE LID", "RECIBIR EN VIVO (dic/2026)", "DIAGNOSTICO MENSAJES (dic/2026)", "VERSION WA WEB (dic/2026)", "PERETZ RAPIDO (nov/2026)", "ESPERAR TITULO (nov/2026, David Cohen)", "AUDIO REPRODUCIBLE (nov/2026)", "MENSAJES PROGRAMADOS (nov/2026)", "en anunciar.<show> (y \"dias\": [1]", "tambien el link de la jabura", "await acortarLink(ep.link || datos.app) : '';", "VIDEO sin texto de", "van del ${_f(delGrupo[0])}", "VIDEO repetido de", "function videoComoAudio", "r.videos && contenido(m).videoMessage", "function titulosFijos(show)", "const wa = datos.whatsapp_link ||", "JABURA (sep/2026)", "const sinAudio", "if (sinAudio(show))", "const appLink", "show, app)",
+MARCAS_ROBOT = ("PARCHE LID", "|| 10);   // (2/12) antes 30", "RECIBIR EN VIVO (dic/2026)", "DIAGNOSTICO MENSAJES (dic/2026)", "VERSION WA WEB (dic/2026)", "PERETZ RAPIDO (nov/2026)", "ESPERAR TITULO (nov/2026, David Cohen)", "AUDIO REPRODUCIBLE (nov/2026)", "MENSAJES PROGRAMADOS (nov/2026)", "en anunciar.<show> (y \"dias\": [1]", "tambien el link de la jabura", "await acortarLink(ep.link || datos.app) : '';", "VIDEO sin texto de", "van del ${_f(delGrupo[0])}", "VIDEO repetido de", "function videoComoAudio", "r.videos && contenido(m).videoMessage", "function titulosFijos(show)", "const wa = datos.whatsapp_link ||", "JABURA (sep/2026)", "const sinAudio", "if (sinAudio(show))", "const appLink", "show, app)",
                 "function feedDeShow", "datos.link_audio", "const fuenteDe", "_porDefecto",
                 "REGISTRADO fuente de audios", "function showPorNombre", "FUENTE reconocida por nombre",
                 "groupFetchAllParticipating", "GUARDADO [${item.show", "function grupoPorNombre", "CFG.grupos_nombre", "!datos.invite && !datos.nombre", "prefijo_titulo", "yaTeniaTodos", "_deDirecto", "function sinLinks", "function tituloAnuncio", "quitar_lineas", "function normTitulo", "permitir_repetidos", "SIN AUDIO en la fuente", "function otroRobotVivo", "function rescatarDeHistorial", "carpeta, show: showPrefijo", "function armarPlantilla", "function tituloPorTema", "spotify_espera_horas", "esperar_fecha && ep.fecha", "sin pisar un rescate", "GUARDADO MEKOROT", "r.documentos && contenido(m)", "function elegirPorPalabras", "soundcloud_episodios.json", "function fechaDeNumero", "dedicatoria: dedicatoriaDe", "se relee del disco en cada corrida", "la rama de trabajo primero", "desde las 00:00 de su dia", "nada para hoy; el proximo es", "=== \"!tawil\" (oct/2026)", "tambien dentro del GRUPO FUENTE", "la cuenta sigue (#27 = (7))", "se busca tambien con el titulo corregido del tema", "temas_cache.json", "la lista del repo al dia antes de contestar", "NUNCA en Shabat ni Yom Tov", "nunca fecha futura en el archivo", "function bloqueoSagrado", "AVISOS AL ADMIN", "!reporte\" / \"!estado", "function appleCorto", "async function acortarLink", "AL FINAL el grupo de WhatsApp")
@@ -6561,6 +6563,29 @@ def github_hosting():
             aviso(f"{show}: podcast_bot.py terminó con error (vuelve a correr el paso: sigue donde se quedó)")
 
 
+# (2/12/2026, el usuario: "haz algo para que ya se quede vivo") Paso [66] --vigia: tarea de Windows
+# "Otzar Vigia" cada 5 min con tools/otzar/vigia_otzar.ps1 (en C:\OTZAR\jabura): si el piloto no corre
+# o lleva > 60 min sin refrescar piloto.lock, lo cierra y lo reabre con PILOTO.bat; el piloto revive
+# al robot. Corre solo con la sesión de Windows abierta (para que se vean las ventanas).
+def vigia():
+    if "--vigia" not in sys.argv:
+        return
+    paso(66, "Vigía: Windows revisa cada 5 min que el piloto (y con él el robot) esté vivo")
+    destino = BASE / "jabura" / "vigia_otzar.ps1"
+    if not bajar("otzar/vigia_otzar.ps1", destino):
+        aviso("no pude bajar vigia_otzar.ps1")
+        return
+    if VER:
+        return
+    tr = f'powershell.exe -NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File "{destino}"'
+    r = subprocess.run(["schtasks", "/Create", "/F", "/SC", "MINUTE", "/MO", "5", "/TN", "Otzar Vigia", "/TR", tr],
+                       capture_output=True, text=True)
+    if r.returncode == 0:
+        ok("tarea 'Otzar Vigia' creada (cada 5 min). Lo que haga queda en C:\\OTZAR\\vigia.log")
+    else:
+        aviso(f"no pude crear la tarea: {(r.stderr or r.stdout).strip()[:200]}")
+
+
 def main():
     print("=== Instalador Otzar · jabura + nacach ===")
     print("Base:", BASE, "(prueba en seco)" if VER else "")
@@ -6632,6 +6657,7 @@ def main():
     david_cohen()
     peretz_rapido()
     turquie()
+    vigia()
     drive_sammy()
     revisar_todo()
     print("\nListo." if not VER else "\nPrueba en seco terminada: no se cambió nada.")

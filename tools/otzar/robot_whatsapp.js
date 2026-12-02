@@ -254,7 +254,7 @@ const _cuentaEv = {};
 // WhatsApp le entrega lo pendiente. Nunca en medio de un anuncio.
 let _ultimoEnVivo = Date.now();
 setInterval(() => {
-  const min = Number(CFG.reconectar_min || 30);
+  const min = Number(CFG.reconectar_min || 10);   // (2/12) antes 30
   if (!min || !sock || !listo || (typeof anunciando !== 'undefined' && anunciando) || (typeof ocupado !== 'undefined' && ocupado)) return;
   if (Date.now() - _ultimoEnVivo < min * 60000) return;
   log(`RECIBIR: ${min} min sin mensajes en vivo; me reconecto para que WhatsApp entregue lo pendiente.`);
