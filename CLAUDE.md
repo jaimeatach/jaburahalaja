@@ -703,3 +703,7 @@ archive.org y en Spotify sin subir nada a mano. Todo corre en la PC de Otzar:
    nada en vivo (`notify`: EVENTOS sin messages.upsert(notify), solo recibos). Parche "RECIBIR EN VIVO (dic/2026)":
    `markOnlineOnConnect` en true (`"en_linea": false` en el config lo apaga) y, si pasan `reconectar_min` (30) minutos
    conectado sin un mensaje en vivo, se reconecta (nunca a media corrida de anuncio): al volver, WhatsApp entrega lo pendiente.
+34. Que se quede vivo (2/12/2026): `reconectar_min` por omisión 10 (hunk aparte; el de la sección 33 queda igual) y paso
+   [66] `--vigia`: tarea de Windows "Otzar Vigia" cada 5 min con `tools/otzar/vigia_otzar.ps1` (en C:\OTZAR\jabura): si
+   el piloto no corre o lleva > 60 min sin refrescar piloto.lock, lo cierra y lo reabre con PILOTO.bat (el piloto revive
+   al robot); si hay dos pilotos cierra el más viejo. Log en C:\OTZAR\vigia.log. Lo instala el usuario desde la HP.
