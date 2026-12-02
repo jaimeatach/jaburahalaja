@@ -707,3 +707,6 @@ archive.org y en Spotify sin subir nada a mano. Todo corre en la PC de Otzar:
    [66] `--vigia`: tarea de Windows "Otzar Vigia" cada 5 min con `tools/otzar/vigia_otzar.ps1` (en C:\OTZAR\jabura): si
    el piloto no corre o lleva > 60 min sin refrescar piloto.lock, lo cierra y lo reabre con PILOTO.bat (el piloto revive
    al robot); si hay dos pilotos cierra el más viejo. Log en C:\OTZAR\vigia.log. Lo instala el usuario desde la HP.
+35. Audio en todos (2/12/2026; el usuario: "no estás mandando el audio en todos los grupos"): paso [67]
+   `--audio-en-todos` pone `"sin_audio": false` en TODOS los shows de anunciar (audio reproducible, sección 26; no se
+   repite en el grupo fuente). OJO: pasos viejos ponen `sin_audio: True` con setdefault solo a shows nuevos.

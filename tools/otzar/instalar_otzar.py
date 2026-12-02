@@ -6586,6 +6586,29 @@ def vigia():
         aviso(f"no pude crear la tarea: {(r.stderr or r.stdout).strip()[:200]}")
 
 
+# (2/12/2026, el usuario: "no estás mandando el audio en todos los grupos; mándalo que se pueda poner
+# play, que no lo tengan que descargar") Paso [67] --audio-en-todos: "sin_audio": false en TODOS los
+# shows de anunciar (el audio va reproducible, sección 26; gruposConAudio no lo repite en el grupo
+# fuente, donde ya está). También lo vuelve a poner si otro paso lo había apagado.
+def audio_en_todos():
+    if "--audio-en-todos" not in sys.argv or not ROBOT:
+        return
+    paso(67, "Audio reproducible en TODOS los anuncios")
+    rw = ROBOT / "config_whatsapp.json"
+    cfg = json.loads(rw.read_text(encoding="utf-8"))
+    cambiados = []
+    for show, an in (cfg.get("anunciar") or {}).items():
+        if isinstance(an, dict) and an.get("sin_audio") is not False:
+            an["sin_audio"] = False
+            cambiados.append(show)
+    cfg["audio_en_todos"] = True
+    ok(f"con audio ahora: {', '.join(cambiados) if cambiados else '(ya estaban todos)'}")
+    if not VER:
+        respaldar(rw)
+        escribir(rw, json.dumps(cfg, ensure_ascii=False, indent=2) + "\n")
+    print("   → reinicia el robot para que lo tome.")
+
+
 def main():
     print("=== Instalador Otzar · jabura + nacach ===")
     print("Base:", BASE, "(prueba en seco)" if VER else "")
@@ -6658,6 +6681,7 @@ def main():
     peretz_rapido()
     turquie()
     vigia()
+    audio_en_todos()
     drive_sammy()
     revisar_todo()
     print("\nListo." if not VER else "\nPrueba en seco terminada: no se cambió nada.")
