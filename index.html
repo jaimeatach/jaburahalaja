@@ -247,6 +247,15 @@ html[dir=ltr] .siman-arrow{transform:scaleX(-1)}
 .hint{font-size:13px;color:var(--muted);margin-top:6px}
 .viewer-frame{width:100%;height:72vh;border:none;border-radius:14px;background:#EFEFF4}
 .viewer-img{width:100%;max-height:72vh;object-fit:contain;border-radius:14px;background:#EFEFF4}
+.viewer-pdf{width:100%;height:58vh;overflow:auto;-webkit-overflow-scrolling:touch;border-radius:14px;background:#EFEFF4;padding:8px;direction:ltr;position:relative}
+.sheet.full .viewer-pdf{height:calc(96vh - 250px)}
+.viewer-pdf .pg{background:#fff;margin:0 auto 8px;box-shadow:0 1px 3px rgba(28,28,34,.12);border-radius:4px;overflow:hidden;position:relative}
+.viewer-pdf .pg canvas{display:block;width:100%;height:100%}
+.viewer-pdf .pdf-msg{display:flex;flex-direction:column;gap:14px;align-items:center;justify-content:center;height:100%;color:var(--muted);font-size:14px;text-align:center;padding:20px}
+.pdf-bar{display:flex;gap:8px;align-items:center;justify-content:center;margin-top:12px;flex-wrap:wrap}
+.pdf-bar .pn{font-size:13px;color:var(--muted);min-width:64px;text-align:center;direction:ltr}
+.spin{width:26px;height:26px;border-radius:50%;border:3px solid var(--line);border-top-color:var(--blue);animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
 .filerow{display:flex;align-items:center;gap:10px;padding:9px 12px;border:1px solid var(--line);border-radius:12px;margin-top:8px;background:#fff}
 .filerow .fic{color:var(--blue);flex:none}
 .filerow .fic svg{width:18px;height:18px}
@@ -365,7 +374,7 @@ const SUPABASE_URL = "https://enkofkroxudsblewxxos.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_nAsf0qU7fPUOZ5K7OgqwYw_hUPgzOrZ";
 const BUCKET = "jabura";
 const APP_NAME = "חבורת הלכה";
-const BUILD = "2026-10-23 · ש״מ por temas";
+const BUILD = "2026-12-02 · visor de PDF en la app";
 
 const $ = id => document.getElementById(id);
 const app = $('app');
@@ -510,7 +519,7 @@ he:{
   catDirPick:'בחר את התיקייה "חבורה הלכות שבת" מהמחשב', catFilesN:'קבצים',
   catDirHint:'כל קובץ ישויך למודול ולשיעור שלו לפי שם התיקייה ושם הקובץ', catDirNone:'לא זוהו קבצים מהמודולים',
   catDirSkip:'ללא שיוך', catDirDup:'כבר היו למעלה', arcAutoNew:'שיעורים חדשים נוספו מ־archive.org', arcAutoPend:'השיעור עוד לא נכנס לאפליקציה; ייכנס כשהמנהל ייכנס', catSefarim:'ספרים · לתוכן של כל סימן',
-  publishQ:'פרסום השאלה', publishGen:'פרסום', expand:'הגדלה', shrink:'הקטנה', myNotesBtn:'ההערות שלי', sortRecent:'לפי תאריך', sortSiman:'לפי סימן וסעיף', qaSimanOpt:'סימן (לא חובה)', qaSaifOpt:'סעיף (לא חובה)', answeredYou:'ענו על השאלה שלך'
+  publishQ:'פרסום השאלה', publishGen:'פרסום', expand:'הגדלה', shrink:'הקטנה', pdfLoading:'טוען את הקובץ…', pdfErr:'לא ניתן להציג את הקובץ כאן', retry:'נסה שוב', download:'הורדה', myNotesBtn:'ההערות שלי', sortRecent:'לפי תאריך', sortSiman:'לפי סימן וסעיף', qaSimanOpt:'סימן (לא חובה)', qaSaifOpt:'סעיף (לא חובה)', answeredYou:'ענו על השאלה שלך'
 },
 es:{
   navSimanim:'Simanim', navQA:'Preguntas y Respuestas', navMyContent:'Mi contenido', hello:'Hola', adminBadge:'Admin', memberBadge:'Miembro', logout:'Salir',
@@ -609,7 +618,7 @@ es:{
   catDirPick:'Elegí la carpeta "חבורה הלכות שבת" desde tu computadora', catFilesN:'archivos',
   catDirHint:'Cada archivo se asigna a su módulo y su shiur según la carpeta y el nombre', catDirNone:'No se reconoció ningún archivo de los módulos',
   catDirSkip:'sin asignar', catDirDup:'ya estaban', arcAutoNew:'shiurim nuevos agregados desde archive.org', arcAutoPend:'El shiur todavía no entró a la app; entra cuando el admin abra la app', catSefarim:'Sefarim · al contenido de cada siman',
-  publishQ:'Publicar pregunta', publishGen:'Publicar', expand:'Ampliar', shrink:'Reducir', myNotesBtn:'Mis apuntes', sortRecent:'Recientes', sortSiman:'Por siman y saif', qaSimanOpt:'Siman (opcional)', qaSaifOpt:'Saif (opcional)', answeredYou:'Respondieron tu pregunta'
+  publishQ:'Publicar pregunta', publishGen:'Publicar', expand:'Ampliar', shrink:'Reducir', pdfLoading:'Cargando el archivo…', pdfErr:'No se pudo mostrar el archivo aquí', retry:'Reintentar', download:'Descargar', myNotesBtn:'Mis apuntes', sortRecent:'Recientes', sortSiman:'Por siman y saif', qaSimanOpt:'Siman (opcional)', qaSaifOpt:'Saif (opcional)', answeredYou:'Respondieron tu pregunta'
 }};
 const t = k => (STR[LANG] && STR[LANG][k]) || STR.he[k] || k;
 function applyDir(){
@@ -690,7 +699,7 @@ function openSheet(html, wide){
   sh.innerHTML = html;
   $('overlay').classList.add('open');
 }
-function closeSheet(){ $('overlay').classList.remove('open'); }
+function closeSheet(){ $('overlay').classList.remove('open'); if ($('pdfv')){ pdfCerrar(); $('pdfv').remove(); } }
 $('overlay').addEventListener('click', e => { if (e.target === $('overlay')) closeSheet(); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') closeSheet(); });
 function sheetHead(title){
@@ -2935,23 +2944,199 @@ function isViewable(name){
   const ext = (name||'').split('.').pop().toLowerCase();
   return ['pdf','jpg','jpeg','png','gif','webp'].includes(ext);
 }
+/* en la app instalada "Abrir" un PDF en otra pestaña no funciona: va al visor propio, ampliado */
+function esPdfNombre(name){ return /\.pdf$/i.test(name || ''); }
 const VFILES = {};
 function regFile(f){ const k = 'f' + Math.random().toString(36).slice(2,9); VFILES[k] = f; return k; }
 function openViewerK(k, big){
   const f = VFILES[k]; if (!f) return;
   const ext = (f.fileName||'').split('.').pop().toLowerCase();
+  const esPdf = ext === 'pdf';
   const inner = ['jpg','jpeg','png','gif','webp'].includes(ext)
     ? `<img class="viewer-img" src="${esc(f.url)}" alt="">`
+    : esPdf ? `<div class="viewer-pdf" id="pdfv"></div>`
     : `<iframe class="viewer-frame" src="${esc(f.url)}"></iframe>`;
+  const barra = esPdf
+    ? `<div class="pdf-bar">
+        <button class="btn ghost sm" onclick="pdfZoom(-1)" aria-label="−">−</button>
+        <span class="pn" id="pdf-pn"></span>
+        <button class="btn ghost sm" onclick="pdfZoom(1)" aria-label="+">+</button>
+        <button class="btn soft sm" onclick="pdfBajar('${k}')">${icon('down')} ${t('download')}</button>
+        <a class="btn ghost sm" href="${esc(f.url)}" target="_blank" rel="noopener" style="text-decoration:none">${t('open')} ↗</a>
+      </div>`
+    : `<div style="margin-top:14px;text-align:center"><a class="btn ghost sm" href="${esc(f.url)}" target="_blank" rel="noopener" style="text-decoration:none">${t('open')} ↗</a></div>`;
   openSheet(`<div class="sheet-head"><h3>${esc(f.title || f.fileName)}</h3>
       <div style="display:flex;gap:8px;align-items:center">
         <button class="xbtn" style="width:auto;padding:0 14px;font-size:13px;font-weight:700" onclick="openViewerK('${k}', ${big ? 'false' : 'true'})">${big ? t('shrink') : t('expand')}</button>
         <button class="xbtn" onclick="closeSheet()">${icon('x')}</button>
       </div></div>
     ${inner}
-    <div style="margin-top:14px;text-align:center"><a class="btn ghost sm" href="${esc(f.url)}" target="_blank" rel="noopener" style="text-decoration:none">${t('open')} ↗</a></div>`, true);
+    ${barra}`, true);
   if (big) $('sheet').classList.add('full');
+  if (esPdf) pdfVer(k);
 }
+/* ─── visor de PDF propio ───
+   Instalada como app (pantalla de inicio de iPhone o de Samsung/Android) no hay
+   visor de PDF del navegador: en Android un <iframe> con un PDF queda en blanco
+   y en iPhone solo muestra la primera página. Por eso el PDF se dibuja aquí con
+   pdf.js (copia local en lib/pdfjs, se carga solo al abrir el primer PDF), una
+   página por canvas y solo las que están a la vista, para no agotar la memoria
+   del teléfono con un sefer de cientos de páginas. */
+let PDFJS_CARGA = null;
+function pdfjsCargar(){
+  if (window.pdfjsLib) return Promise.resolve(window.pdfjsLib);
+  if (PDFJS_CARGA) return PDFJS_CARGA;
+  PDFJS_CARGA = new Promise((ok, mal) => {
+    const sc = document.createElement('script');
+    sc.src = 'lib/pdfjs/pdf.min.js';
+    sc.onload = () => {
+      if (!window.pdfjsLib) return mal(new Error('pdfjs'));
+      window.pdfjsLib.GlobalWorkerOptions.workerSrc = 'lib/pdfjs/pdf.worker.min.js';
+      ok(window.pdfjsLib);
+    };
+    sc.onerror = () => { PDFJS_CARGA = null; sc.remove(); mal(new Error('red')); };
+    document.head.appendChild(sc);
+  });
+  return PDFJS_CARGA;
+}
+let PDFV = { n:0, doc:null, task:null, obs:null, zoom:1, k:null };
+function pdfCerrar(){
+  PDFV.n++;
+  try { if (PDFV.obs) PDFV.obs.disconnect(); } catch(e){}
+  try { if (PDFV.task) PDFV.task.destroy(); } catch(e){}
+  PDFV.doc = null; PDFV.task = null; PDFV.obs = null;
+}
+async function pdfVer(k){
+  const f = VFILES[k]; const caja = $('pdfv'); if (!f || !caja) return;
+  pdfCerrar();
+  const n = PDFV.n; PDFV.k = k; PDFV.zoom = 1;
+  const vivo = () => n === PDFV.n && caja.isConnected;
+  caja.innerHTML = `<div class="pdf-msg"><div class="spin"></div><div>${t('pdfLoading')}</div></div>`;
+  try {
+    const lib = await pdfjsCargar();
+    if (!vivo()) return;
+    const url = await arcResuelve(f.url);
+    if (!vivo()) return;
+    /* por tramos: un sefer grande empieza a verse sin bajarlo entero */
+    const task = lib.getDocument({ url, disableAutoFetch:true, disableStream:true, rangeChunkSize:262144 });
+    PDFV.task = task;
+    const doc = await task.promise;
+    if (!vivo()) { try { task.destroy(); } catch(e){} return; }
+    PDFV.doc = doc;
+    const p1 = await doc.getPage(1);
+    if (!vivo()) return;
+    const v1 = p1.getViewport({ scale:1 });
+    PDFV.razon = v1.height / v1.width;
+    caja.innerHTML = '';
+    for (let i = 1; i <= doc.numPages; i++){
+      const d = document.createElement('div');
+      d.className = 'pg'; d.dataset.p = i;
+      caja.appendChild(d);
+    }
+    pdfMedidas();
+    PDFV.obs = new IntersectionObserver(es => es.forEach(e => {
+      const d = e.target;
+      if (e.isIntersecting) pdfPagina(d, n);
+      else pdfSoltar(d);
+    }), { root: caja, rootMargin: '100% 0px' });
+    caja.querySelectorAll('.pg').forEach(d => PDFV.obs.observe(d));
+    caja.onscroll = pdfNumero; pdfNumero();
+  } catch(e){
+    if (!vivo()) return;
+    console.warn('pdf', e);
+    caja.innerHTML = `<div class="pdf-msg"><div>${t('pdfErr')}</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center">
+        <button class="btn soft sm" onclick="pdfVer('${k}')">${t('retry')}</button>
+        <a class="btn ghost sm" href="${esc(f.url)}" target="_blank" rel="noopener" style="text-decoration:none">${t('open')} ↗</a>
+      </div></div>`;
+  }
+}
+function pdfMedidas(){
+  const caja = $('pdfv'); if (!caja) return;
+  const w = Math.max(120, Math.floor((caja.clientWidth - 16) * PDFV.zoom));
+  caja.querySelectorAll('.pg').forEach(d => {
+    const r = parseFloat(d.dataset.r || PDFV.razon || 1.414);
+    d.style.width = w + 'px'; d.style.height = Math.round(w * r) + 'px';
+  });
+}
+async function pdfPagina(d, n){
+  if (d.dataset.e || !PDFV.doc) return;
+  d.dataset.e = '1';
+  try {
+    const pg = await PDFV.doc.getPage(+d.dataset.p);
+    if (n !== PDFV.n || !d.isConnected || !d.dataset.e) return;
+    const base = pg.getViewport({ scale:1 });
+    const r = base.height / base.width;
+    if (Math.abs(r - parseFloat(d.dataset.r || PDFV.razon)) > 0.01){ d.dataset.r = r; d.style.height = Math.round(d.clientWidth * r) + 'px'; }
+    /* nitidez de pantalla retina, con tope: iPhone limita la memoria de canvas */
+    let esc_ = (d.clientWidth / base.width) * Math.min(window.devicePixelRatio || 1, 2.5);
+    const tope = 2400 / Math.max(base.width, base.height);
+    if (esc_ > tope) esc_ = tope;
+    const vp = pg.getViewport({ scale: esc_ });
+    const c = document.createElement('canvas');
+    c.width = Math.floor(vp.width); c.height = Math.floor(vp.height);
+    const tarea = pg.render({ canvasContext: c.getContext('2d'), viewport: vp });
+    d._tarea = tarea;
+    await tarea.promise;
+    if (n !== PDFV.n || !d.dataset.e) { c.width = c.height = 0; return; }
+    d.innerHTML = ''; d.appendChild(c);
+  } catch(e){
+    if (e && e.name === 'RenderingCancelledException') return;
+    delete d.dataset.e;
+  }
+}
+function pdfSoltar(d){
+  if (!d.dataset.e) return;
+  delete d.dataset.e;
+  try { if (d._tarea) d._tarea.cancel(); } catch(e){}
+  d._tarea = null;
+  const c = d.querySelector('canvas');
+  if (c){ c.width = c.height = 0; c.remove(); }
+}
+function pdfNumero(){
+  const caja = $('pdfv'), pn = $('pdf-pn'); if (!caja || !pn || !PDFV.doc) return;
+  const medio = caja.scrollTop + caja.clientHeight / 2;
+  let act = 1;
+  for (const d of caja.children){ if (d.offsetTop <= medio) act = +d.dataset.p || act; else break; }
+  pn.textContent = act + ' / ' + PDFV.doc.numPages;
+}
+function pdfZoom(dir){
+  const caja = $('pdfv'); if (!caja || !PDFV.doc) return;
+  const z = Math.min(3, Math.max(1, +(PDFV.zoom + dir * 0.5).toFixed(2)));
+  if (z === PDFV.zoom) return;
+  const frac = caja.scrollHeight ? caja.scrollTop / caja.scrollHeight : 0;
+  PDFV.zoom = z;
+  caja.querySelectorAll('.pg').forEach(pdfSoltar);
+  pdfMedidas();
+  caja.scrollTop = frac * caja.scrollHeight;
+  /* al cambiar de tamaño hay que volver a dibujar lo que está a la vista */
+  if (PDFV.obs){ const o = PDFV.obs; caja.querySelectorAll('.pg').forEach(d => { o.unobserve(d); o.observe(d); }); }
+}
+/* Descargar: en la app instalada un enlace a otro dominio no baja el archivo;
+   se trae aquí y se entrega con la hoja de compartir del teléfono (iPhone:
+   "Guardar en Archivos") o como descarga normal. */
+async function pdfBajar(k){
+  const f = VFILES[k]; if (!f) return;
+  const nombre = /\.pdf$/i.test(f.fileName || '') ? f.fileName : ((f.title || 'archivo') + '.pdf');
+  toast(t('pdfLoading'), 4000);
+  try {
+    const r = await fetch(await arcResuelve(f.url));
+    if (!r.ok) throw new Error(r.status);
+    const blob = new Blob([await r.blob()], { type:'application/pdf' });
+    const file = new File([blob], nombre, { type:'application/pdf' });
+    if (navigator.canShare && navigator.canShare({ files:[file] })){
+      try { await navigator.share({ files:[file], title: f.title || nombre }); return; }
+      catch(e){ if (e && e.name === 'AbortError') return; }
+    }
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob); a.download = nombre;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+  } catch(e){
+    window.open(f.url, '_blank', 'noopener');
+  }
+}
+window.addEventListener('resize', () => { if ($('pdfv') && PDFV.doc) pdfMedidas(); });
 function openViewerRow(row){ openViewerK(regFile(row)); }
 function fileRowHTML(f){
   const [cls, ik] = fileIconKey(f.fileName);
@@ -2961,7 +3146,7 @@ function fileRowHTML(f){
     <div class="fn">${esc(f.title || f.fileName)}</div>
     <div class="fs">${fmtSize(f.size)}</div>
     ${isViewable(f.fileName) ? `<button class="btn soft sm" onclick="openViewerK('${k}')">${t('viewHere')}</button>` : ''}
-    <a class="btn ghost sm" href="${esc(f.url)}" target="_blank" rel="noopener" style="text-decoration:none">${t('open')}</a>
+    <a class="btn ghost sm" href="${esc(f.url)}" target="_blank" rel="noopener" style="text-decoration:none"${esPdfNombre(f.fileName) ? ` onclick="openViewerK('${k}', true); return false"` : ''}>${t('open')}</a>
   </div>`;
 }
 function materialHTML(mrow){
@@ -2975,7 +3160,7 @@ function materialHTML(mrow){
         <div class="m">${saifLabel(mrow.saifim, mrow.simanId)} · ${fmtSize(mrow.size)} · ${byLine(mrow.uploadedBy, mrow.createdAt)}</div>
       </div>
       ${isViewable(mrow.fileName) ? `<button class="btn soft sm" onclick="openViewerK('${k}')">${t('viewHere')}</button>` : ''}
-      <a class="btn ghost sm" href="${esc(mrow.url)}" target="_blank" rel="noopener" style="text-decoration:none">${t('open')}</a>
+      <a class="btn ghost sm" href="${esc(mrow.url)}" target="_blank" rel="noopener" style="text-decoration:none"${esPdfNombre(mrow.fileName) ? ` onclick="openViewerK('${k}', true); return false"` : ''}>${t('open')}</a>
       ${isAdmin() ? `<button class="iconbtn" onclick="deleteItem('${T.materials}','${mrow.id}','${esc(mrow.storagePath||'')}')">${icon('trash')}</button>`:''}
     </div>
     ${socialBar('material', mrow.id, linkOf.material(mrow), '', mrow.title)}
