@@ -1,0 +1,154 @@
+{
+  "titulo": "Examen semanal · Rab Yosef Tawil · Shiurim #63–#68",
+  "descripcion": "Las seudot de Shabat, lejem mishné y Melavé Malká. 10 preguntas sobre lo que dijo el Rab en las clases de la semana (29 de noviembre al 4 de diciembre). ¡Mucha hatzlajá!",
+  "shiurim": [
+    63,
+    64,
+    65,
+    66,
+    67,
+    68
+  ],
+  "preguntas": [
+    {
+      "nivel": "dificil",
+      "shiur": 63,
+      "pregunta": "Alguien disfruta casi IGUAL la comida de leche que la de carne. Según el Rab, ¿qué conviene en las seudot de Shabat?",
+      "opciones": [
+        "Comer de leche, porque lo importante es que la persona disfrute",
+        "Comer de leche en la noche y de carne en el día",
+        "Es preferible comer de carne",
+        "Da lo mismo: cada quien escoge lo que quiera"
+      ],
+      "correcta": 2,
+      "explicacion": "Es muy bueno comer carne en Shabat, porque los banquetes importantes son con carne. Al que se deleita MUCHO más con comida de leche se le permite comer de leche; pero si es casi igual, es preferible comer de carne.",
+      "puntos": 1
+    },
+    {
+      "nivel": "dificil",
+      "shiur": 63,
+      "pregunta": "Alguien se quedó dormido y no hizo la seudá de la noche de Shabat. ¿Qué hace el sábado?",
+      "opciones": [
+        "Hace tres seudot de día: la primera, Birkat HaMazón, sale a caminar, la segunda antes de Minjá y la tercera después",
+        "Hace solo las dos seudot del día: la de la noche ya no se repone",
+        "Hace las dos primeras seguidas, con un solo Birkat HaMazón al final",
+        "Hace tres seudot de día, pero la segunda y la tercera juntas después de Minjá"
+      ],
+      "correcta": 0,
+      "explicacion": "La hace de día y come tres seudot de día: netilat yadáyim, la primera con pan y Birkat HaMazón; espera un poco (sale a caminar) y regresa; otra vez netilat yadáyim y la segunda seudá antes de Minjá; reza Minjá y regresa a hacer la seudá shelishit.",
+      "puntos": 1
+    },
+    {
+      "nivel": "dificil",
+      "shiur": 64,
+      "pregunta": "¿Hasta cuándo es bueno hacer la segunda seudá (la del día de Shabat)?",
+      "opciones": [
+        "Antes de Minjá; si no, ya no cumple",
+        "Antes de jatzot (mediodía); después ya no se puede",
+        "Antes de la medianoche de la noche anterior",
+        "Es bueno antes de jatzot, pero se puede después, sobre todo si está estudiando"
+      ],
+      "correcta": 3,
+      "explicacion": "La segunda seudá hay que tratar de hacerla antes de jatzot (el mediodía); si no, no importa, se puede también después. Hay Rabanim que dicen que si está estudiando, o estudiando con los niños, se puede lejatejilá después del mediodía.",
+      "puntos": 1
+    },
+    {
+      "nivel": "dificil",
+      "shiur": 64,
+      "pregunta": "Según la Cabalá, ¿cuándo se hace la seudá shelishit?",
+      "opciones": [
+        "Por la tarde, antes de Minjá",
+        "Después de Minjá",
+        "Después de la puesta del sol",
+        "Antes de jatzot (mediodía)"
+      ],
+      "correcta": 1,
+      "explicacion": "La seudá shelishit, según todos, va en la tarde. Al pi Kabalá hay que hacerla después de Minjá (si no, no sale yedé jová); según la halajá sí se puede antes de Minjá, pero hay que tratar de hacerla después.",
+      "puntos": 1
+    },
+    {
+      "nivel": "dificil",
+      "shiur": 64,
+      "pregunta": "La Guemará dice que hay que distinguir la seudá de Shabat de la de entre semana. ¿Cómo, según el Rab?",
+      "opciones": [
+        "Comiendo siempre más temprano que entre semana",
+        "Comiendo con mantel blanco y vajilla especial",
+        "Comiéndola a una hora diferente que entre semana, antes o después",
+        "Comiendo siempre más tarde que entre semana"
+      ],
+      "correcta": 2,
+      "explicacion": "Hay que hacer la comida a una hora diferente que entre semana: si entre semana comemos a la una, en Shabat se come a otra hora, antes o después. Además, con cosas muy ricas (carne) y sin ahorrar, salvo el que no puede.",
+      "puntos": 1
+    },
+    {
+      "nivel": "dificil",
+      "shiur": 65,
+      "pregunta": "¿Qué dijo el Rab sobre el pescado en Shabat?",
+      "opciones": [
+        "Que es obligatorio en la seudá de la noche",
+        "Que es bueno comer algo de pescado en las tres seudot (como en la historia de Yosef Mokir Shabat)",
+        "Que es bueno comerlo solo en la seudá shelishit",
+        "Que se come pescado en vez de carne si es más rico"
+      ],
+      "correcta": 1,
+      "explicacion": "Según algunos Jajamim es muy bueno comer pescado en las tres seudot de Shabat, algo de pescado; los Jajamim lo consideraban muy importante, como en la historia de Yosef Mokir Shabat. También es bueno comer comida caliente y más que entre semana.",
+      "puntos": 1
+    },
+    {
+      "nivel": "dificil",
+      "shiur": 66,
+      "pregunta": "No hay dos panes completos para lejem mishné. ¿Qué es lo ÚLTIMO que se puede hacer (súper bediavad)?",
+      "opciones": [
+        "Decir Hamotzí sobre un solo pan completo",
+        "Usar un pastel de mesonot como segundo pan",
+        "Cortar un pan en dos pedazos iguales",
+        "Juntar dos panes incompletos, así como están, sin cortarlos más"
+      ],
+      "correcta": 3,
+      "explicacion": "Los dos panes tienen que estar completos. Si no hay, uno completo y uno no; y de última, de última, dos panes incompletos que no se cortan más: se juntan así como están y se dice la berajá. Por eso es bueno tener panes chicos en la casa.",
+      "puntos": 1
+    },
+    {
+      "nivel": "dificil",
+      "shiur": 66,
+      "pregunta": "Una mamá estaba ocupada con su bebé y dice Hamotzí sola, después de todos. ¿Qué dice el Rab?",
+      "opciones": [
+        "Ella también tiene que hacerlo sobre lejem mishné, igual que el hombre",
+        "A ella le basta un pan: lejem mishné es obligación solo de los hombres",
+        "Ella ya salió con el Hamotzí que dijo el esposo antes",
+        "Dice Hamotzí sobre un pan y luego prueba del lejem mishné del esposo"
+      ],
+      "correcta": 0,
+      "explicacion": "La mitzvá de lejem mishné es en las tres seudot, para hombres y mujeres. Muchas veces la mujer estaba ocupada con el bebé y le toca decir Hamotzí sola después: está jayebet igual que el hombre de hacer la berajá sobre lejem mishné.",
+      "puntos": 1
+    },
+    {
+      "nivel": "dificil",
+      "shiur": 67,
+      "pregunta": "En la seudá de la NOCHE de Shabat, según el Shulján Aruj, ¿qué pan se corta?",
+      "opciones": [
+        "El de arriba, igual que en Yom Tov",
+        "El de abajo; por eso se acerca un poco hacia uno",
+        "El de abajo, y en Yom Tov también el de abajo",
+        "El de arriba; por eso se acerca un poco hacia uno"
+      ],
+      "correcta": 1,
+      "explicacion": "Se agarran los dos panes uno sobre otro. En la noche de Shabat, según el Shulján Aruj, se corta el de abajo, por eso se acerca un poquito hacia el que hace la berajá; según la Cabalá se corta el de arriba. En Yom Tov siempre se corta el de arriba.",
+      "puntos": 1
+    },
+    {
+      "nivel": "dificil",
+      "shiur": 68,
+      "pregunta": "Según el Rab, ¿cómo se hace la seudá de Melavé Malká?",
+      "opciones": [
+        "Un kazait de pan, antes de hacer Havdalá",
+        "Un kebeitzá de mesonot, antes de la medianoche; después ya no sirve",
+        "Mínimo un kazait (mejor un kebeitzá), lo antes posible después de Havdalá y lejatejilá antes de la medianoche",
+        "Un kazait de cualquier comida, a la hora que quiera de la noche"
+      ],
+      "correcta": 2,
+      "explicacion": "Es la cuarta seudá, para hombres y mujeres. Es bueno con pan; si está muy lleno, mesonot. Mínimo kazait y mejor kebeitzá. Lo más rápido después de Havdalá; si no le entra, más tarde, pero que no pase jatzot de la noche; si ya pasó, igual la puede hacer.",
+      "puntos": 1
+    }
+  ]
+}
