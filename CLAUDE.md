@@ -726,3 +726,10 @@ archive.org y en Spotify sin subir nada a mano. Todo corre en la PC de Otzar:
    FB_PUBLIC_LOAD_DATA_[1][10][3] == 2) y dice "✅ Probado…" o "⚠️ salió con «más tarde»". El sábado ya no se pide
    `?enviado=1` (sin correo). Para dejarlo listo para siempre: instrucciones para una sesión de Claude con Chrome
    (instala el CARGADOR en rabmeireliyahu, borra proyectos/disparadores viejos, implementa y prueba).
+   (4/12, noche) RESUELTO: una sesión de Claude con Chrome instaló en rabmeireliyahu el script COMPLETO (no el cargador: no
+   quiso correr código bajado de GitHub con permisos de Drive/correo), con `form.setPublished(true)` (la copia de la plantilla
+   salía sin publicar). URL /exec nueva: AKfycbyS-Lvk6ikScGVehuzNuQTVdnh-91gejqqTKoBEw4Ef9jgThlf1XaGvutj3kxTkW2sJoA (puesta en
+   piloto.json `examen_url`). El Form de la semana 63-68 (forms.gle/5FJkG1Ru3HnZtK546) ya sale con calificación inmediata
+   ([1][10][3] = 2). OJO: si se cambia el CÓDIGO de apps_script_examen.gs hay que volver a pegarlo en ese proyecto y hacer
+   "Nueva versión"; las preguntas (JSON) sí salen solas del repo. En la otra cuenta del usuario quedan 4 activadores
+   crearExamenTawil y 1 cerrarExamen viejos (los correos de más): hay que borrarlos.

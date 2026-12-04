@@ -147,6 +147,8 @@ function crearForm_(d) {
     try { if (carpeta) DriveApp.getFileById(ss.getId()).moveTo(carpeta); } catch (e) {}
     hoja = ss.getUrl();
   } catch (e) { Logger.log('hoja: ' + e); }
+  // (4/12) la copia de la plantilla salía SIN publicar y el link no abría
+  try { form.setPublished(true); } catch (e) { Logger.log('setPublished: ' + e); }
   let link = form.getPublishedUrl();
   try { link = form.shortenFormUrl(link); } catch (e) {}
   return { id: form.getId(), link: link, hoja: hoja, editar: form.getEditUrl() };
