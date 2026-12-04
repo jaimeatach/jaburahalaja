@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Examen · Rab Yosef Tawil</title>
+<style>
+  :root { --fondo:#f6f3ec; --tarjeta:#fff; --texto:#1f2430; --suave:#5d6472; --azul:#1d3b6e; --oro:#b38b2d;
+          --bien:#1e7b45; --bienf:#e6f4ec; --mal:#b3261e; --malf:#fbe9e7; --borde:#e2ddd2; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--fondo); color:var(--texto); font:17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+  main { max-width:680px; margin:0 auto; padding:20px 16px 48px; }
+  header { background:var(--azul); color:#fff; border-radius:16px; padding:22px 20px; margin-bottom:18px; }
+  header h1 { margin:0 0 6px; font-size:22px; line-height:1.25; }
+  header p { margin:0; opacity:.9; font-size:15px; }
+  .tarjeta { background:var(--tarjeta); border:1px solid var(--borde); border-radius:14px; padding:16px 16px 12px; margin-bottom:14px; }
+  .tarjeta h2 { font-size:17px; margin:0 0 4px; }
+  .tarjeta .shiur { color:var(--suave); font-size:13px; margin-bottom:10px; }
+  label.op { display:flex; gap:10px; align-items:flex-start; padding:10px 12px; border:1px solid var(--borde); border-radius:10px; margin:8px 0; cursor:pointer; }
+  label.op input { margin-top:4px; accent-color:var(--azul); width:18px; height:18px; flex:none; }
+  label.op.elegida { border-color:var(--azul); background:#eef2f9; }
+  label.op.correcta { border-color:var(--bien); background:var(--bienf); }
+  label.op.incorrecta { border-color:var(--mal); background:var(--malf); }
+  .nombre input { width:100%; font:inherit; padding:12px; border:1px solid var(--borde); border-radius:10px; }
+  .nota { margin:10px 2px 4px; padding:10px 12px; border-radius:10px; font-size:15px; }
+  .nota.bien { background:var(--bienf); color:var(--bien); }
+  .nota.mal { background:var(--malf); color:var(--mal); }
+  .nota .exp { color:var(--texto); margin-top:4px; }
+  button { width:100%; font:600 18px system-ui,sans-serif; color:#fff; background:var(--oro); border:0; border-radius:12px; padding:15px; cursor:pointer; }
+  button:disabled { opacity:.6; }
+  .aviso { color:var(--mal); font-size:15px; margin:8px 2px; min-height:1em; }
+  #resultado { display:none; text-align:center; }
+  #resultado .puntos { font-size:44px; font-weight:700; color:var(--azul); margin:4px 0; }
+  .pie { text-align:center; color:var(--suave); font-size:13px; margin-top:22px; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1 id="titulo">Examen</h1>
+    <p id="sub"></p>
+  </header>
+  <section id="resultado" class="tarjeta">
+    <div>Tu calificación</div>
+    <div class="puntos" id="puntos"></div>
+    <div id="frase"></div>
+    <p class="shiur" id="registro"></p>
+  </section>
+  <form id="examen" novalidate>
+    <div class="tarjeta nombre">
+      <h2>Nombre completo</h2>
+      <input id="nombre" autocomplete="name" placeholder="Tu nombre">
+    </div>
+    <div id="preguntas"></div>
+    <p class="aviso" id="aviso"></p>
+    <button id="enviar" type="submit">Enviar y ver mi calificación</button>
+  </form>
+  <p class="pie">Autoevaluación de los shiurim del Rab Yosef Tawil · Otzar HaTorah</p>
+</main>
+<script>
+const D = /*DATOS*/null/*FIN*/;
+const $ = id => document.getElementById(id);
+$('titulo').textContent = D.titulo || 'Examen semanal · Rab Yosef Tawil';
+$('sub').textContent = D.descripcion || ('Shiurim ' + (D.dias || ''));
+const caja = $('preguntas');
+D.preguntas.forEach((p, i) => {
+  const t = document.createElement('div');
+  t.className = 'tarjeta';
+  t.innerHTML = '<h2></h2><div class="shiur"></div>';
+  t.querySelector('h2').textContent = (i + 1) + '. ' + p.pregunta;
+  t.querySelector('.shiur').textContent = p.shiur ? 'Shiur #' + p.shiur : '';
+  p.opciones.forEach((o, j) => {
+    const l = document.createElement('label');
+    l.className = 'op';
+    l.innerHTML = '<input type="radio"><span></span>';
+    const r = l.querySelector('input');
+    r.name = 'p' + i; r.value = j;
+    r.addEventListener('change', () => t.querySelectorAll('label.op').forEach(x => x.classList.toggle('elegida', x === l)));
+    l.querySelector('span').textContent = o;
+    t.appendChild(l);
+  });
+  caja.appendChild(t);
+});
+const clave = 'examen-' + (D.clave || D.titulo);
+let ya = null;
+try { ya = JSON.parse(localStorage.getItem(clave) || 'null'); } catch (e) {}
+
+function calificar(resp, enviado) {
+  let bien = 0;
+  D.preguntas.forEach((p, i) => {
+    const t = caja.children[i];
+    const elegida = resp[i];
+    t.querySelectorAll('input').forEach(x => { x.disabled = true; x.checked = Number(x.value) === elegida; });
+    const ls = t.querySelectorAll('label.op');
+    ls.forEach(x => x.classList.remove('elegida'));
+    ls[p.correcta].classList.add('correcta');
+    const n = document.createElement('div');
+    if (elegida === p.correcta) {
+      bien++;
+      n.className = 'nota bien';
+      n.innerHTML = '<b>✅ Correcto</b>';
+    } else {
+      ls[elegida] && ls[elegida].classList.add('incorrecta');
+      n.className = 'nota mal';
+      n.innerHTML = '<b>❌ La correcta era:</b> <span></span>';
+      n.querySelector('span').textContent = p.opciones[p.correcta];
+    }
+    if (p.explicacion) {
+      const e = document.createElement('div');
+      e.className = 'exp';
+      e.textContent = '📖 ' + p.explicacion;
+      n.appendChild(e);
+    }
+    t.appendChild(n);
+  });
+  const total = D.preguntas.length;
+  $('puntos').textContent = bien + ' / ' + total;
+  $('frase').textContent = bien === total ? '¡Excelente! Todas bien 🌟' : bien >= total * 0.7 ? '¡Muy bien! Abajo ves cuáles fallaste y la respuesta correcta.' : 'Abajo ves cuáles fallaste, la respuesta correcta y la explicación.';
+  $('registro').textContent = enviado ? 'Tus respuestas quedaron registradas. Tizku lemitzvot 🙏' : '';
+  $('resultado').style.display = 'block';
+  $('nombre').disabled = true;
+  $('enviar').style.display = 'none';
+  $('aviso').textContent = '';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+if (ya && Array.isArray(ya.resp)) { $('nombre').value = ya.nombre || ''; calificar(ya.resp, true); }
+
+$('examen').addEventListener('submit', ev => {
+  ev.preventDefault();
+  const nombre = $('nombre').value.trim();
+  const resp = D.preguntas.map((p, i) => {
+    const r = document.querySelector('input[name="p' + i + '"]:checked');
+    return r ? Number(r.value) : -1;
+  });
+  if (!nombre) { $('aviso').textContent = 'Escribe tu nombre.'; $('nombre').focus(); return; }
+  const falta = resp.indexOf(-1);
+  if (falta >= 0) { $('aviso').textContent = 'Falta contestar la pregunta ' + (falta + 1) + '.'; caja.children[falta].scrollIntoView({ behavior: 'smooth' }); return; }
+  $('enviar').disabled = true;
+  if (D.form && D.form.accion) {
+    const f = new URLSearchParams();
+    if (D.form.nombre) f.append('entry.' + D.form.nombre, nombre);
+    D.preguntas.forEach((p, i) => {
+      const e = (D.form.entradas || [])[i];
+      const txt = ((D.form.opciones || [])[i] || p.opciones)[resp[i]];
+      if (e) f.append('entry.' + e, txt);
+    });
+    try { fetch(D.form.accion, { method: 'POST', mode: 'no-cors', body: f }); } catch (e) {}
+  }
+  try { localStorage.setItem(clave, JSON.stringify({ nombre, resp })); } catch (e) {}
+  calificar(resp, true);
+});
+</script>
+</body>
+</html>

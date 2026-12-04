@@ -710,3 +710,10 @@ archive.org y en Spotify sin subir nada a mano. Todo corre en la PC de Otzar:
 35. Audio en todos (2/12/2026; el usuario: "no estás mandando el audio en todos los grupos"): paso [67]
    `--audio-en-todos` pone `"sin_audio": false` en TODOS los shows de anunciar (audio reproducible, sección 26; no se
    repite en el grupo fuente). OJO: pasos viejos ponen `sin_audio: True` con setdefault solo a shows nuevos.
+36. Examen con calificación al instante, sin depender de Google (4/12/2026; el usuario llevaba 5 semanas pidiéndolo): el
+   proyecto de Apps Script del usuario sigue creando Forms con «publicar calificación: más tarde» (FB_PUBLIC_LOAD_DATA_[1][10][3]
+   = None). Ahora el piloto (`pagina_examen`) arma una página PROPIA desde `tools/otzar/examen_pagina.html` + el JSON de la
+   semana y la sube a rabmeireliyahu/tawil `examen/<viernes>.html` (GitHub Pages): califica al instante, marca cuáles tuvo
+   mal, la correcta y la explicación; además manda las respuestas al Form de esa semana (formResponse, entry ids leídos del
+   Form público) para que la hoja de resultados del usuario se siga llenando. Ese link va en la vista previa del viernes y en
+   el mensaje del sábado; si algo falla, va el del Form. `examen_ahora.py` (orden `script`) la arma en el momento.

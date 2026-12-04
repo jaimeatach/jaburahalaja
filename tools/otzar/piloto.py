@@ -539,6 +539,67 @@ def mensaje_examen(dias, link):
             "¡Hatzlajá! 🙌")
 
 
+def pagina_examen(r, est):
+    """(4/12/2026; el usuario, 5 semanas pidiéndolo: los Forms del proyecto de Apps Script salen con
+    «publicar calificación: más tarde» y nadie ve sus respuestas). El examen sale en una página NUESTRA
+    (rabmeireliyahu.github.io/tawil/examen/<viernes>.html, de tools/otzar/examen_pagina.html): califica al
+    instante y muestra cuál tuvieron mal, la correcta y la explicación. Las respuestas se mandan además al
+    Google Form de esa semana (formResponse), así la hoja de resultados del usuario se sigue llenando.
+    Devuelve la URL de la página, o "" si algo falla (entonces va el link del Form como antes)."""
+    import re
+    import base64
+    import urllib.request
+    nombre_json = str(r.get("examen") or "")
+    if not nombre_json.endswith(".json"):
+        return ""
+    cache = est.setdefault("examen_pagina", {})
+    if cache.get("clave") == r.get("clave") and cache.get("url"):
+        return cache["url"]
+    try:
+        def bajar(u):
+            with urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0"}), timeout=120) as x:
+                return x.geturl(), x.read().decode("utf-8", "replace")
+        _, ex_txt = bajar(RAMA_RAW + "examenes/" + nombre_json + f"?t={int(time.time())}")
+        ex = json.loads(ex_txt)
+        _, plantilla = bajar(RAMA_RAW + "examen_pagina.html" + f"?t={int(time.time())}")
+        form = {}
+        try:
+            final, html = bajar(r["link"])
+            m = re.search(r"/forms/d/e/([\w-]+)/", final + " " + html)
+            d = json.loads(re.search(r"FB_PUBLIC_LOAD_DATA_ = (.*?);</script>", html, re.S).group(1))
+            items = d[1][1] or []
+            texto = [it for it in items if it[3] == 0 and it[4]]
+            elegir = [it for it in items if it[3] == 2 and it[4]]
+            if m and len(elegir) == len(ex.get("preguntas", [])):
+                form = {"accion": f"https://docs.google.com/forms/d/e/{m.group(1)}/formResponse",
+                        "nombre": texto[0][4][0][0] if texto else None,
+                        "entradas": [it[4][0][0] for it in elegir],
+                        "opciones": [[o[0] for o in it[4][0][1]] for it in elegir]}
+        except Exception as e:
+            log(f"examen Tawil (página): no pude leer el Form ({e}); la página califica igual pero no registra")
+        datos = {"titulo": ex.get("titulo"), "descripcion": ex.get("descripcion"), "dias": r.get("dias"),
+                 "clave": r.get("clave"), "preguntas": ex.get("preguntas", []), "form": form}
+        pagina = plantilla.replace("/*DATOS*/null/*FIN*/", json.dumps(datos, ensure_ascii=False).replace("</", "<\\/"))
+        user = _repo_estado() or "rabmeireliyahu"
+        ruta = f"/repos/{user}/tawil/contents/examen/{nombre_json.replace('.json', '.html')}"
+        st, viejo = _api("GET", ruta)
+        cuerpo = {"message": f"examen {nombre_json}", "content": base64.b64encode(pagina.encode("utf-8")).decode()}
+        if st == 200 and viejo.get("sha"):
+            cuerpo["sha"] = viejo["sha"]
+        st, _ = _api("PUT", ruta, cuerpo)
+        if st not in (200, 201):
+            log(f"examen Tawil (página): no pude subirla ({st})")
+            return ""
+        url = f"https://{user}.github.io/tawil/examen/{nombre_json.replace('.json', '.html')}"
+        cache.update({"clave": r.get("clave"), "url": url})
+        log(f"examen Tawil: página propia lista (calificación al instante) → {url}"
+            + ("" if form else " (sin registrar en el Form)"))
+        return url
+    except Exception as e:
+        log(f"examen Tawil (página): {e}; va el link del Form")
+        return ""
+
+
 def examen_revisar(a, est):
     """(20/11) El viernes en la mañana le manda al chat de "!reporte" el link del examen ya armado,
     para revisarlo antes de que salga el sábado. Una vez por semana."""
@@ -562,8 +623,10 @@ def examen_revisar(a, est):
         return
     sab = ahora.date() + dt.timedelta(days=1)
     hora = puesta_sol(sab) + dt.timedelta(minutes=72 + int(a.get("examen_despues_min", 30)))
+    link = pagina_examen(r, est) or r.get('link')
     avisar("examen_rev", f"📝 Examen de Tawil de esta semana, para que lo revises (días {r.get('dias')}, "
-                         f"{r.get('preguntas')} preguntas):\n{r.get('link')}\n\nSale solo al grupo el sábado a las "
+                         f"{r.get('preguntas')} preguntas):\n{link}\n\nAl contestarlo, cada quien ve al instante su "
+                         f"calificación, cuáles tuvo mal y la respuesta correcta.\n\nSale solo al grupo el sábado a las "
                          f"{hora.strftime('%H:%M')}. Si algo está mal, díselo a Claude antes.", 1)
 
 
@@ -608,7 +671,7 @@ def examen_tawil(a, est):
         return
     SALIDA.mkdir(parents=True, exist_ok=True)
     datos = {"show": a.get("examen_show", "tawil"), "solo_propios": True,
-             "texto": mensaje_examen(r.get("dias", ""), r["link"])}
+             "texto": mensaje_examen(r.get("dias", ""), pagina_examen(r, est) or r["link"])}
     archivo.write_text(json.dumps(datos, ensure_ascii=False, indent=2), encoding="utf-8")
     log(f"examen Tawil (días {r.get('dias')}): mensaje listo para el robot → {r['link']}")
 
