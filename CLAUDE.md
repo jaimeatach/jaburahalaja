@@ -717,3 +717,7 @@ archive.org y en Spotify sin subir nada a mano. Todo corre en la PC de Otzar:
    mal, la correcta y la explicación; además manda las respuestas al Form de esa semana (formResponse, entry ids leídos del
    Form público) para que la hoja de resultados del usuario se siga llenando. Ese link va en la vista previa del viernes y en
    el mensaje del sábado; si algo falla, va el del Form. `examen_ahora.py` (orden `script`) la arma en el momento.
+   (4/12, tarde) El usuario: no le gusta el link "rabmeireliyahu.github.io" y hay gente que no puede abrir github.io (filtros).
+   La página propia queda APAGADA por omisión (`"examen_pagina": true` en jabura\piloto.json la prende): vuelve a ir el link
+   del Google Form, que abre en todos. Lo de fondo es que el Form salga con «publicar calificación: inmediatamente»: hace falta
+   que el proyecto de Apps Script sea el CARGADOR en la cuenta rabmeireliyahu (dueña de PLANTILLA), sección 27.

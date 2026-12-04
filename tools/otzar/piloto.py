@@ -623,10 +623,9 @@ def examen_revisar(a, est):
         return
     sab = ahora.date() + dt.timedelta(days=1)
     hora = puesta_sol(sab) + dt.timedelta(minutes=72 + int(a.get("examen_despues_min", 30)))
-    link = pagina_examen(r, est) or r.get('link')
+    link = (a.get("examen_pagina") and pagina_examen(r, est)) or r.get('link')   # (4/12) github.io no abre a todos: va el Form
     avisar("examen_rev", f"📝 Examen de Tawil de esta semana, para que lo revises (días {r.get('dias')}, "
-                         f"{r.get('preguntas')} preguntas):\n{link}\n\nAl contestarlo, cada quien ve al instante su "
-                         f"calificación, cuáles tuvo mal y la respuesta correcta.\n\nSale solo al grupo el sábado a las "
+                         f"{r.get('preguntas')} preguntas):\n{link}\n\nSale solo al grupo el sábado a las "
                          f"{hora.strftime('%H:%M')}. Si algo está mal, díselo a Claude antes.", 1)
 
 
@@ -671,7 +670,7 @@ def examen_tawil(a, est):
         return
     SALIDA.mkdir(parents=True, exist_ok=True)
     datos = {"show": a.get("examen_show", "tawil"), "solo_propios": True,
-             "texto": mensaje_examen(r.get("dias", ""), pagina_examen(r, est) or r["link"])}
+             "texto": mensaje_examen(r.get("dias", ""), (a.get("examen_pagina") and pagina_examen(r, est)) or r["link"])}
     archivo.write_text(json.dumps(datos, ensure_ascii=False, indent=2), encoding="utf-8")
     log(f"examen Tawil (días {r.get('dias')}): mensaje listo para el robot → {r['link']}")
 
