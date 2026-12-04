@@ -721,3 +721,8 @@ archive.org y en Spotify sin subir nada a mano. Todo corre en la PC de Otzar:
    La página propia queda APAGADA por omisión (`"examen_pagina": true` en jabura\piloto.json la prende): vuelve a ir el link
    del Google Form, que abre en todos. Lo de fondo es que el Form salga con «publicar calificación: inmediatamente»: hace falta
    que el proyecto de Apps Script sea el CARGADOR en la cuenta rabmeireliyahu (dueña de PLANTILLA), sección 27.
+   (4/12, noche) El usuario: "que solo me llegue a mí un mensaje el viernes para confirmar que quedó y que ya lo hayas
+   probado". La vista previa del viernes (`examen_revisar`) revisa el Form publicado (`calificacion_inmediata`:
+   FB_PUBLIC_LOAD_DATA_[1][10][3] == 2) y dice "✅ Probado…" o "⚠️ salió con «más tarde»". El sábado ya no se pide
+   `?enviado=1` (sin correo). Para dejarlo listo para siempre: instrucciones para una sesión de Claude con Chrome
+   (instala el CARGADOR en rabmeireliyahu, borra proyectos/disparadores viejos, implementa y prueba).

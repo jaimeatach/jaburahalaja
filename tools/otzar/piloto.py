@@ -600,6 +600,21 @@ def pagina_examen(r, est):
         return ""
 
 
+def calificacion_inmediata(link):
+    """(4/12) Revisa el Form PUBLICADO: FB_PUBLIC_LOAD_DATA_[1][10][3] == 2 cuando la calificación se ve al
+    instante (None = «más tarde»). True / False, o None si no se pudo leer."""
+    import re
+    import urllib.request
+    try:
+        with urllib.request.urlopen(urllib.request.Request(link, headers={"User-Agent": "Mozilla/5.0"}), timeout=60) as x:
+            html = x.read().decode("utf-8", "replace")
+        d = json.loads(re.search(r"FB_PUBLIC_LOAD_DATA_ = (.*?);</script>", html, re.S).group(1))
+        ajuste = d[1][10] or []
+        return len(ajuste) > 3 and ajuste[3] == 2
+    except Exception:
+        return None
+
+
 def examen_revisar(a, est):
     """(20/11) El viernes en la mañana le manda al chat de "!reporte" el link del examen ya armado,
     para revisarlo antes de que salga el sábado. Una vez por semana."""
@@ -624,8 +639,12 @@ def examen_revisar(a, est):
     sab = ahora.date() + dt.timedelta(days=1)
     hora = puesta_sol(sab) + dt.timedelta(minutes=72 + int(a.get("examen_despues_min", 30)))
     link = (a.get("examen_pagina") and pagina_examen(r, est)) or r.get('link')   # (4/12) github.io no abre a todos: va el Form
+    ok_cal = calificacion_inmediata(r.get("link")) if not a.get("examen_pagina") else True
+    prueba = ("✅ Probado: al contestarlo cada quien ve su calificación, cuáles tuvo mal y la respuesta correcta."
+              if ok_cal else "⚠️ OJO: este Form salió con «publicar calificación: más tarde» (no verán sus respuestas). "
+              "Avísale a Claude." if ok_cal is False else "No pude revisar los ajustes del Form.")
     avisar("examen_rev", f"📝 Examen de Tawil de esta semana, para que lo revises (días {r.get('dias')}, "
-                         f"{r.get('preguntas')} preguntas):\n{link}\n\nSale solo al grupo el sábado a las "
+                         f"{r.get('preguntas')} preguntas):\n{link}\n\n{prueba}\n\nSale solo al grupo el sábado a las "
                          f"{hora.strftime('%H:%M')}. Si algo está mal, díselo a Claude antes.", 1)
 
 
@@ -646,11 +665,8 @@ def examen_tawil(a, est):
     archivo = SALIDA / f"examen_tawil_{clave}.json"
     hecho = SALIDA / "enviados" / archivo.name
     if hecho.exists():
-        try:
-            r = _pedir_json(url + ("&" if "?" in url else "?") + "enviado=1")
-            log(f"examen Tawil: mandado al grupo; correo de confirmación: {r.get('correo') or r.get('error')}")
-        except Exception as e:
-            log(f"examen Tawil: mandado al grupo, pero no pude pedir el correo ({e})")
+        # (4/12) el usuario: "que solo me llegue a mí un mensaje el viernes": ya no se pide el correo del sábado
+        log("examen Tawil: mandado al grupo")
         ex["enviado"] = clave
         return
     if archivo.exists():
