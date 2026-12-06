@@ -1952,9 +1952,18 @@ setInterval(() => {
 }, 60000);
 """),
     # (2/12/2026) reconectar cada 10 min por omisión (antes 30)
-    (r"""const min = Number(CFG.reconectar_min || 30);""", r"""const min = Number(CFG.reconectar_min || 10);   // (2/12) antes 30"""),
+    (r"""const min = Number(CFG.reconectar_min || 30);""", r"""const min = Number(CFG.reconectar_min || 10);   // (2/12) antes 30"""),    # (6/12/2026) AUDIO EN FUENTE: David Cohen manda por correo; su grupo fuente también lleva el audio
+    (r"""const gruposConAudio = (reg, show, grupos) => { let f = null;""", r"""const gruposConAudio = (reg, show, grupos) => { if (((CFG.anunciar || {})[show] || {}).audio_en_fuente) return grupos;   /* AUDIO EN FUENTE (dic/2026) */ let f = null;"""),
+    (r"""  // ---- AUDIO (nota de voz, audio o archivo mp3/ogg/m4a adjunto) ----
+""", r"""  // === AUDIO EN FUENTE (dic/2026, David Cohen): "audio_en_fuente": true en anunciar.<show> ===
+  // Los audios llegan por correo, no por el grupo: el anuncio lleva el audio TAMBIEN al grupo fuente,
+  // y lo que el propio robot manda ahi (fromMe) no se vuelve a tomar como shiur nuevo.
+  if (esGrupo && destinoAudio && destinoAudio.show && m.key && m.key.fromMe &&
+      ((CFG.anunciar || {})[destinoAudio.show] || {}).audio_en_fuente) return;
+  // ---- AUDIO (nota de voz, audio o archivo mp3/ogg/m4a adjunto) ----
+"""),
 ]
-MARCAS_ROBOT = ("PARCHE LID", "|| 10);   // (2/12) antes 30", "RECIBIR EN VIVO (dic/2026)", "DIAGNOSTICO MENSAJES (dic/2026)", "VERSION WA WEB (dic/2026)", "PERETZ RAPIDO (nov/2026)", "ESPERAR TITULO (nov/2026, David Cohen)", "AUDIO REPRODUCIBLE (nov/2026)", "MENSAJES PROGRAMADOS (nov/2026)", "en anunciar.<show> (y \"dias\": [1]", "tambien el link de la jabura", "await acortarLink(ep.link || datos.app) : '';", "VIDEO sin texto de", "van del ${_f(delGrupo[0])}", "VIDEO repetido de", "function videoComoAudio", "r.videos && contenido(m).videoMessage", "function titulosFijos(show)", "const wa = datos.whatsapp_link ||", "JABURA (sep/2026)", "const sinAudio", "if (sinAudio(show))", "const appLink", "show, app)",
+MARCAS_ROBOT = ("PARCHE LID", "AUDIO EN FUENTE (dic/2026)", "|| 10);   // (2/12) antes 30", "RECIBIR EN VIVO (dic/2026)", "DIAGNOSTICO MENSAJES (dic/2026)", "VERSION WA WEB (dic/2026)", "PERETZ RAPIDO (nov/2026)", "ESPERAR TITULO (nov/2026, David Cohen)", "AUDIO REPRODUCIBLE (nov/2026)", "MENSAJES PROGRAMADOS (nov/2026)", "en anunciar.<show> (y \"dias\": [1]", "tambien el link de la jabura", "await acortarLink(ep.link || datos.app) : '';", "VIDEO sin texto de", "van del ${_f(delGrupo[0])}", "VIDEO repetido de", "function videoComoAudio", "r.videos && contenido(m).videoMessage", "function titulosFijos(show)", "const wa = datos.whatsapp_link ||", "JABURA (sep/2026)", "const sinAudio", "if (sinAudio(show))", "const appLink", "show, app)",
                 "function feedDeShow", "datos.link_audio", "const fuenteDe", "_porDefecto",
                 "REGISTRADO fuente de audios", "function showPorNombre", "FUENTE reconocida por nombre",
                 "groupFetchAllParticipating", "GUARDADO [${item.show", "function grupoPorNombre", "CFG.grupos_nombre", "!datos.invite && !datos.nombre", "prefijo_titulo", "yaTeniaTodos", "_deDirecto", "function sinLinks", "function tituloAnuncio", "quitar_lineas", "function normTitulo", "permitir_repetidos", "SIN AUDIO en la fuente", "function otroRobotVivo", "function rescatarDeHistorial", "carpeta, show: showPrefijo", "function armarPlantilla", "function tituloPorTema", "spotify_espera_horas", "esperar_fecha && ep.fecha", "sin pisar un rescate", "GUARDADO MEKOROT", "r.documentos && contenido(m)", "function elegirPorPalabras", "soundcloud_episodios.json", "function fechaDeNumero", "dedicatoria: dedicatoriaDe", "se relee del disco en cada corrida", "la rama de trabajo primero", "desde las 00:00 de su dia", "nada para hoy; el proximo es", "=== \"!tawil\" (oct/2026)", "tambien dentro del GRUPO FUENTE", "la cuenta sigue (#27 = (7))", "se busca tambien con el titulo corregido del tema", "temas_cache.json", "la lista del repo al dia antes de contestar", "NUNCA en Shabat ni Yom Tov", "nunca fecha futura en el archivo", "function bloqueoSagrado", "AVISOS AL ADMIN", "!reporte\" / \"!estado", "function appleCorto", "async function acortarLink", "AL FINAL el grupo de WhatsApp")
@@ -6609,6 +6618,37 @@ def audio_en_todos():
     print("   → reinicia el robot para que lo tome.")
 
 
+# (6/12/2026, el usuario: "faltó que mande el audio" en el grupo de David Cohen) Paso [68]
+# --audio-en-fuente=show[,show]: "audio_en_fuente": true en anunciar.<show>. Para los shows cuyos
+# audios NO llegan por su grupo (correo): gruposConAudio ya no salta el grupo fuente, y el robot
+# ignora sus propios audios en ese grupo (no los vuelve a subir). David Cohen lo lleva siempre.
+def audio_en_fuente():
+    shows = {"davidcohen"}
+    for a in sys.argv:
+        if a.startswith("--audio-en-fuente="):
+            shows |= {x.strip() for x in a.split("=", 1)[1].split(",") if x.strip()}
+    if not ROBOT:
+        return
+    rw = ROBOT / "config_whatsapp.json"
+    try:
+        cfg = json.loads(rw.read_text(encoding="utf-8"))
+    except Exception:
+        return
+    cambiados = [s for s in sorted(shows) if isinstance((cfg.get("anunciar") or {}).get(s), dict)
+                 and cfg["anunciar"][s].get("audio_en_fuente") is not True]
+    if not cambiados:
+        return
+    paso(68, "Audio también en el grupo fuente (shows que llegan por correo)")
+    for s in cambiados:
+        cfg["anunciar"][s]["audio_en_fuente"] = True
+        cfg["anunciar"][s]["sin_audio"] = False
+    ok(f"audio también en su propio grupo: {', '.join(cambiados)}")
+    if not VER:
+        respaldar(rw)
+        escribir(rw, json.dumps(cfg, ensure_ascii=False, indent=2) + "\n")
+    print("   → reinicia el robot para que lo tome.")
+
+
 def main():
     print("=== Instalador Otzar · jabura + nacach ===")
     print("Base:", BASE, "(prueba en seco)" if VER else "")
@@ -6682,6 +6722,7 @@ def main():
     turquie()
     vigia()
     audio_en_todos()
+    audio_en_fuente()
     drive_sammy()
     revisar_todo()
     print("\nListo." if not VER else "\nPrueba en seco terminada: no se cambió nada.")

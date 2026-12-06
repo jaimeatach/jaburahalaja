@@ -1540,6 +1540,11 @@ async function procesarMensaje(m) {
   const autor = m.key.participant || m.key.remoteJid;
   const ts = (Number(m.messageTimestamp) || Math.floor(Date.now() / 1000)) * 1000;
 
+  // === AUDIO EN FUENTE (dic/2026, David Cohen): "audio_en_fuente": true en anunciar.<show> ===
+  // Los audios llegan por correo, no por el grupo: el anuncio lleva el audio TAMBIEN al grupo fuente,
+  // y lo que el propio robot manda ahi (fromMe) no se vuelve a tomar como shiur nuevo.
+  if (esGrupo && destinoAudio && destinoAudio.show && m.key && m.key.fromMe &&
+      ((CFG.anunciar || {})[destinoAudio.show] || {}).audio_en_fuente) return;
   // ---- AUDIO (nota de voz, audio o archivo mp3/ogg/m4a adjunto) ----
   // (nov/2026) VIDEO COMO AUDIO: en Peretz / Ofir Malka (o "videos_como_audio": true) un VIDEO en la
   // fuente se baja, ffmpeg le saca el audio y sigue como cualquier shiur (el texto del video = titulo)
@@ -2139,7 +2144,7 @@ const SHOWS_SIN_AUDIO = ['peretz'];
 // "sin_audio": false en anunciar.<show> manda el audio aunque el show este en SHOWS_SIN_AUDIO;
 // el audio nunca se vuelve a mandar al grupo de donde salio (ahi ya esta).
 const sinAudio = show => { const _sa = ((CFG.anunciar || {})[show] || {}).sin_audio; return _sa === false ? false : (SHOWS_SIN_AUDIO.includes(show) || !!_sa); };
-const gruposConAudio = (reg, show, grupos) => { let f = null; try { f = _fuenteDe(show, reg); } catch (e) {} return grupos.filter(g => !(f && f.id && g.id === f.id)); };
+const gruposConAudio = (reg, show, grupos) => { if (((CFG.anunciar || {})[show] || {}).audio_en_fuente) return grupos;   /* AUDIO EN FUENTE (dic/2026) */ let f = null; try { f = _fuenteDe(show, reg); } catch (e) {} return grupos.filter(g => !(f && f.id && g.id === f.id)); };
 const MB_COMO_AUDIO = 16;
 const MB_MAXIMO = 100;
 const CARPETA_TEMP = path.join(__dirname, 'audio_temp');

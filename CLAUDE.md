@@ -738,3 +738,7 @@ archive.org y en Spotify sin subir nada a mano. Todo corre en la PC de Otzar:
    domingo a viernes 12:21 CDMX) despierta a la sesión principal: lee el feed de github.io, transcribe los "Joshen N" sin
    título, escribe `temas/davidcohen.json`, pide `mantenimiento --completo` a la HP (otzar-estado) para que el robot lo
    anuncie ya, y le avisa al usuario en una línea. #2 = "¿De quién es la ganancia?" (el aceite de Janucá a 500).
+38. Audio en el grupo fuente (6/12/2026; el #2 de David Cohen salió sin audio en SU grupo): `gruposConAudio` no manda el
+   audio al grupo fuente (ahí ya está cuando llega por WhatsApp), pero los de David Cohen llegan por correo. Parche del robot
+   "AUDIO EN FUENTE (dic/2026)": con `"audio_en_fuente": true` en anunciar.<show> el audio va también al grupo fuente, y lo que
+   el robot manda ahí (fromMe) no se vuelve a tomar como shiur. Paso [68] (`--audio-en-fuente=show`; davidcohen siempre).
