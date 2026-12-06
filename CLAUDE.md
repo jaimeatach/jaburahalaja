@@ -733,3 +733,8 @@ archive.org y en Spotify sin subir nada a mano. Todo corre en la PC de Otzar:
    ([1][10][3] = 2). OJO: si se cambia el CÓDIGO de apps_script_examen.gs hay que volver a pegarlo en ese proyecto y hacer
    "Nueva versión"; las preguntas (JSON) sí salen solas del repo. En la otra cuenta del usuario quedan 4 activadores
    crearExamenTawil y 1 cerrarExamen viejos (los correos de más): hay que borrarlos.
+37. Títulos de David Cohen automáticos (6/12/2026): la tarea vieja (sesión de Títulos Tawil, trig_01GiAB9Zgi5vBTyjVkixknJs)
+   no tituló el #2 en 5 días; quedó APAGADA. La nueva "Títulos David Cohen (automático)" (trig_015MNgGYYkEeahMiTnyJYPH5,
+   domingo a viernes 12:21 CDMX) despierta a la sesión principal: lee el feed de github.io, transcribe los "Joshen N" sin
+   título, escribe `temas/davidcohen.json`, pide `mantenimiento --completo` a la HP (otzar-estado) para que el robot lo
+   anuncie ya, y le avisa al usuario en una línea. #2 = "¿De quién es la ganancia?" (el aceite de Janucá a 500).
