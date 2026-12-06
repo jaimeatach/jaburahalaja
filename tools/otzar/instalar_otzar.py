@@ -1813,7 +1813,7 @@ async function mandarAudioAVarios("""),
 // "sin_audio": false en anunciar.<show> manda el audio aunque el show este en SHOWS_SIN_AUDIO;
 // el audio nunca se vuelve a mandar al grupo de donde salio (ahi ya esta).
 const sinAudio = show => { const _sa = ((CFG.anunciar || {})[show] || {}).sin_audio; return _sa === false ? false : (SHOWS_SIN_AUDIO.includes(show) || !!_sa); };
-const gruposConAudio = (reg, show, grupos) => { let f = null; try { f = _fuenteDe(show, reg); } catch (e) {} return grupos.filter(g => !(f && f.id && g.id === f.id)); };
+const gruposConAudio = (reg, show, grupos) => { if (((CFG.anunciar || {})[show] || {}).audio_en_fuente) return grupos;   /* AUDIO EN FUENTE (dic/2026) */ let f = null; try { f = _fuenteDe(show, reg); } catch (e) {} return grupos.filter(g => !(f && f.id && g.id === f.id)); };
 """),
     (r"""else await mandarAudioAVarios(grupos, ep.audio, ep.tit, ep.peso);""", r"""else await mandarAudioAVarios(gruposConAudio(reg, show, grupos), ep.audio, ep.tit, ep.peso);""", True),
     (r"""const sinSpot = !!((CFG.anunciar[show] || {}).sin_spotify);""", r"""const sinSpot = !!((CFG.anunciar[show] || {}).sin_spotify) || !!datos.inmediato;   // "inmediato": sale ya, sin esperar a Spotify (PERETZ RAPIDO)"""),
@@ -1953,7 +1953,7 @@ setInterval(() => {
 """),
     # (2/12/2026) reconectar cada 10 min por omisión (antes 30)
     (r"""const min = Number(CFG.reconectar_min || 30);""", r"""const min = Number(CFG.reconectar_min || 10);   // (2/12) antes 30"""),    # (6/12/2026) AUDIO EN FUENTE: David Cohen manda por correo; su grupo fuente también lleva el audio
-    (r"""const gruposConAudio = (reg, show, grupos) => { let f = null;""", r"""const gruposConAudio = (reg, show, grupos) => { if (((CFG.anunciar || {})[show] || {}).audio_en_fuente) return grupos;   /* AUDIO EN FUENTE (dic/2026) */ let f = null;"""),
+
     (r"""  // ---- AUDIO (nota de voz, audio o archivo mp3/ogg/m4a adjunto) ----
 """, r"""  // === AUDIO EN FUENTE (dic/2026, David Cohen): "audio_en_fuente": true en anunciar.<show> ===
   // Los audios llegan por correo, no por el grupo: el anuncio lleva el audio TAMBIEN al grupo fuente,
@@ -1962,8 +1962,23 @@ setInterval(() => {
       ((CFG.anunciar || {})[destinoAudio.show] || {}).audio_en_fuente) return;
   // ---- AUDIO (nota de voz, audio o archivo mp3/ogg/m4a adjunto) ----
 """),
+    # (6/12/2026) SALIDA CON AUDIO: mensajes de salida\\*.json con "audio" y "grupo"
+    (r"""      if (!m || !m.texto || !m.show) continue;
+      const reg = leerRegistro();
+      let grupos = gruposDeShow(reg, m.show);
+""", r"""      if (!m || !(m.texto || m.audio) || !m.show) continue;   // SALIDA CON AUDIO (dic/2026)
+      const reg = leerRegistro();
+      let grupos = gruposDeShow(reg, m.show);
+      // "grupo": "parte del nombre" -> solo ese grupo; "audio": url del mp3 -> va el audio reproducible
+      if (m.grupo) { const _n = x => String(x || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+        grupos = grupos.filter(g => _n(g.nombre).includes(_n(m.grupo))); }
+"""),
+    (r"""        try { await sock.sendMessage(g.id, { text: m.texto }); hechos.push(g.id); log(`SALIDA ${f}: mandado a "${g.nombre}"`); }""", r"""        try {
+          if (m.texto) await sock.sendMessage(g.id, { text: m.texto });
+          if (m.audio && !(await mandarAudioAVarios([g], m.audio, m.titulo || m.show)) && !m.texto) throw new Error('el audio no salio');
+          hechos.push(g.id); log(`SALIDA ${f}: mandado a "${g.nombre}"`); }"""),
 ]
-MARCAS_ROBOT = ("PARCHE LID", "AUDIO EN FUENTE (dic/2026)", "|| 10);   // (2/12) antes 30", "RECIBIR EN VIVO (dic/2026)", "DIAGNOSTICO MENSAJES (dic/2026)", "VERSION WA WEB (dic/2026)", "PERETZ RAPIDO (nov/2026)", "ESPERAR TITULO (nov/2026, David Cohen)", "AUDIO REPRODUCIBLE (nov/2026)", "MENSAJES PROGRAMADOS (nov/2026)", "en anunciar.<show> (y \"dias\": [1]", "tambien el link de la jabura", "await acortarLink(ep.link || datos.app) : '';", "VIDEO sin texto de", "van del ${_f(delGrupo[0])}", "VIDEO repetido de", "function videoComoAudio", "r.videos && contenido(m).videoMessage", "function titulosFijos(show)", "const wa = datos.whatsapp_link ||", "JABURA (sep/2026)", "const sinAudio", "if (sinAudio(show))", "const appLink", "show, app)",
+MARCAS_ROBOT = ("PARCHE LID", "SALIDA CON AUDIO (dic/2026)", "AUDIO EN FUENTE (dic/2026)", "|| 10);   // (2/12) antes 30", "RECIBIR EN VIVO (dic/2026)", "DIAGNOSTICO MENSAJES (dic/2026)", "VERSION WA WEB (dic/2026)", "PERETZ RAPIDO (nov/2026)", "ESPERAR TITULO (nov/2026, David Cohen)", "AUDIO REPRODUCIBLE (nov/2026)", "MENSAJES PROGRAMADOS (nov/2026)", "en anunciar.<show> (y \"dias\": [1]", "tambien el link de la jabura", "await acortarLink(ep.link || datos.app) : '';", "VIDEO sin texto de", "van del ${_f(delGrupo[0])}", "VIDEO repetido de", "function videoComoAudio", "r.videos && contenido(m).videoMessage", "function titulosFijos(show)", "const wa = datos.whatsapp_link ||", "JABURA (sep/2026)", "const sinAudio", "if (sinAudio(show))", "const appLink", "show, app)",
                 "function feedDeShow", "datos.link_audio", "const fuenteDe", "_porDefecto",
                 "REGISTRADO fuente de audios", "function showPorNombre", "FUENTE reconocida por nombre",
                 "groupFetchAllParticipating", "GUARDADO [${item.show", "function grupoPorNombre", "CFG.grupos_nombre", "!datos.invite && !datos.nombre", "prefijo_titulo", "yaTeniaTodos", "_deDirecto", "function sinLinks", "function tituloAnuncio", "quitar_lineas", "function normTitulo", "permitir_repetidos", "SIN AUDIO en la fuente", "function otroRobotVivo", "function rescatarDeHistorial", "carpeta, show: showPrefijo", "function armarPlantilla", "function tituloPorTema", "spotify_espera_horas", "esperar_fecha && ep.fecha", "sin pisar un rescate", "GUARDADO MEKOROT", "r.documentos && contenido(m)", "function elegirPorPalabras", "soundcloud_episodios.json", "function fechaDeNumero", "dedicatoria: dedicatoriaDe", "se relee del disco en cada corrida", "la rama de trabajo primero", "desde las 00:00 de su dia", "nada para hoy; el proximo es", "=== \"!tawil\" (oct/2026)", "tambien dentro del GRUPO FUENTE", "la cuenta sigue (#27 = (7))", "se busca tambien con el titulo corregido del tema", "temas_cache.json", "la lista del repo al dia antes de contestar", "NUNCA en Shabat ni Yom Tov", "nunca fecha futura en el archivo", "function bloqueoSagrado", "AVISOS AL ADMIN", "!reporte\" / \"!estado", "function appleCorto", "async function acortarLink", "AL FINAL el grupo de WhatsApp")

@@ -1733,9 +1733,12 @@ setInterval(async () => {
     for (const f of archivos) {
       const p = path.join(SALIDA_DIR, f);
       let m; try { m = JSON.parse(fs.readFileSync(p, 'utf8')); } catch (e) { continue; }
-      if (!m || !m.texto || !m.show) continue;
+      if (!m || !(m.texto || m.audio) || !m.show) continue;   // SALIDA CON AUDIO (dic/2026)
       const reg = leerRegistro();
       let grupos = gruposDeShow(reg, m.show);
+      // "grupo": "parte del nombre" -> solo ese grupo; "audio": url del mp3 -> va el audio reproducible
+      if (m.grupo) { const _n = x => String(x || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+        grupos = grupos.filter(g => _n(g.nombre).includes(_n(m.grupo))); }
       if (m.solo_propios) {
         const otros = new Set();
         for (const k of Object.keys(reg)) if (k !== m.show && !k.includes(':')) for (const g of gruposDeShow(reg, k)) otros.add(g.id);
@@ -1745,7 +1748,10 @@ setInterval(async () => {
       const hechos = Array.isArray(m.hechos) ? m.hechos : [];
       for (const g of grupos) {
         if (hechos.includes(g.id)) continue;
-        try { await sock.sendMessage(g.id, { text: m.texto }); hechos.push(g.id); log(`SALIDA ${f}: mandado a "${g.nombre}"`); }
+        try {
+          if (m.texto) await sock.sendMessage(g.id, { text: m.texto });
+          if (m.audio && !(await mandarAudioAVarios([g], m.audio, m.titulo || m.show)) && !m.texto) throw new Error('el audio no salio');
+          hechos.push(g.id); log(`SALIDA ${f}: mandado a "${g.nombre}"`); }
         catch (e) { log(`SALIDA ${f}: no se pudo mandar a "${g.nombre}" (${e.message || e})`); }
         await new Promise(r => setTimeout(r, 3000));
       }
