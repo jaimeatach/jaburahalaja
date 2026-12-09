@@ -1,5 +1,17 @@
 [
-  {"nota": "Jajam David Cohen · Shiurim de Jóshen Mishpat. Cada shiur nuevo llega por correo como 'Joshen N'; Claude lo transcribe y pone aquí su título: '#N <pregunta o tema MUY corto, 2-5 palabras, sin enumerar los casos> · Jóshen Mishpat' (el usuario, 30/11: «solo ¿Paga el que cuida?»). Sin título así, el robot no lo anuncia (esperar_titulo)."},
-  {"archivo": "80963b3c-6045-40b6-ab83-0b1f5378f32e", "titulo": "#1 ¿Paga el que cuida? · Jóshen Mishpat"},
-  {"archivo": "Joshen 2.mp3", "titulo": "#2 ¿De quién es la ganancia? · Jóshen Mishpat"}
+ {
+  "nota": "Jajam David Cohen · Shiurim de Jóshen Mishpat. Cada shiur nuevo llega por correo como 'Joshen N'; Claude lo transcribe y pone aquí su título: '#N <pregunta o tema MUY corto, 2-5 palabras, sin enumerar los casos> · Jóshen Mishpat' (el usuario, 30/11: «solo ¿Paga el que cuida?»). Sin título así, el robot no lo anuncia (esperar_titulo)."
+ },
+ {
+  "archivo": "80963b3c-6045-40b6-ab83-0b1f5378f32e",
+  "titulo": "#1 ¿Paga el que cuida? · Jóshen Mishpat"
+ },
+ {
+  "archivo": "Joshen 2.mp3",
+  "titulo": "#2 ¿De quién es la ganancia? · Jóshen Mishpat"
+ },
+ {
+  "archivo": "El joven tiene que pagar las sufganiyot.mp3",
+  "titulo": "#3 ¿Debe pagar las sufganiyot? · Jóshen Mishpat"
+ }
 ]
