@@ -1,0 +1,154 @@
+{
+  "titulo": "Examen semanal · Rab Yosef Tawil · Shiurim #69–#74",
+  "descripcion": "Birkat HaMazón en Shabat y las cien berajot. 10 preguntas sobre lo que dijo el Rab en las clases de la semana (6 al 11 de diciembre). ¡Mucha hatzlajá!",
+  "shiurim": [
+    69,
+    70,
+    71,
+    72,
+    73,
+    74
+  ],
+  "preguntas": [
+    {
+      "nivel": "dificil",
+      "shiur": 69,
+      "pregunta": "Según lo que dijo el Rab en nombre del Shulján Aruj, ¿qué tiene de especial Birkat HaMazón?",
+      "opciones": [
+        "Es la única berajá de la Torá junto con la del Kidush",
+        "Es la única berajá que es de la Torá",
+        "Sus cuatro berajot son de la Torá",
+        "Es de los Jajamim, apoyada en un pasuk"
+      ],
+      "correcta": 1,
+      "explicacion": "Birkat HaMazón es la única berajá que es de la Torá, según el Shulján Aruj: \"veajalta vesavata uberajta et Hashem Elokeja\". Tres de sus berajot son de la Torá y los Jajamim agregaron la cuarta, Hatov vehametiv.",
+      "puntos": 1
+    },
+    {
+      "nivel": "dificil",
+      "shiur": 70,
+      "pregunta": "Alguien se olvidó de Retzé y se acordó después de decir \"Baruj atá Hashem Boné Yerushalayim\", antes de empezar la cuarta berajá. ¿Qué hace?",
+      "opciones": [
+        "Dice la berajá \"asher natán Shabatot limnujá… Baruj atá Hashem mekadesh haShabat\" y sigue con la cuarta",
+        "Regresa a Retzé y vuelve a decir Boné Yerushalayim",
+        "Repite todo Birkat HaMazón desde el principio",
+        "Sigue sin decir nada: ya no tiene arreglo"
+      ],
+      "correcta": 0,
+      "explicacion": "Mientras no dijo \"Baruj atá Hashem\" de Boné Yerushalayim, regresa a Retzé. Si ya lo dijo pero no empezó la cuarta berajá, dice la berajá que está impresa en la mayoría de los sidurim: \"Baruj atá… asher natán Shabatot limnujá… Baruj atá Hashem mekadesh haShabat\", y luego empieza la cuarta.",
+      "puntos": 1
+    },
+    {
+      "nivel": "dificil",
+      "shiur": 70,
+      "pregunta": "En la seudá SHELISHIT alguien se olvidó de Retzé y ya empezó la cuarta berajá. ¿Qué hace?",
+      "opciones": [
+        "Repite Birkat HaMazón, igual que en las otras dos seudot",
+        "Dice la berajá \"asher natán Shabatot\" con Shem y sigue",
+        "No repite Birkat HaMazón",
+        "Regresa a Retzé desde la cuarta berajá"
+      ],
+      "correcta": 2,
+      "explicacion": "En la primera y segunda seudá, si ya empezó la cuarta berajá, repite Birkat HaMazón. En la seudá shelishit, si ya empezó la cuarta, no repite; y si se acordó antes de la cuarta, dice esa berajá SIN el Shem Hashem (\"Baruj shenatán…\").",
+      "puntos": 1
+    },
+    {
+      "nivel": "dificil",
+      "shiur": 69,
+      "pregunta": "En Shabat alguien come una cuarta seudá con pan (todavía es Shabat). ¿Dice Retzé en Birkat HaMazón?",
+      "opciones": [
+        "No: Retzé es solo para las tres seudot obligatorias",
+        "Solo si es antes de la puesta del sol",
+        "Solo en las dos primeras seudot",
+        "Sí: siempre que sea Shabat se dice Retzé, aunque coma más de tres seudot"
+      ],
+      "correcta": 3,
+      "explicacion": "En la tercera berajá los Jajamim agregaron Retzé por Shabat. Como está en los sidurim, aunque la persona coma más de tres seudot, siempre que sea Shabat se dice Retzé.",
+      "puntos": 1
+    },
+    {
+      "nivel": "dificil",
+      "shiur": 71,
+      "pregunta": "Contando las cuatro tefilot, el Kidush, netilat yadáyim, Hamotzí y Birkat HaMazón de las tres seudot, ¿cuántas berajot faltan en Shabat para llegar a cien?",
+      "opciones": [
+        "Unas 12",
+        "Unas 19",
+        "Unas 21",
+        "Unas 7"
+      ],
+      "correcta": 2,
+      "explicacion": "En Shabat la Amidá tiene 7 berajot en vez de 19, así que hay menos. Aun contando todas las tefilot (Arvit, Shajarit, Musaf y Minjá), Kidush, netilat yadáyim, Hamotzí y Birkat HaMazón de las tres seudot, faltan unas 21 berajot.",
+      "puntos": 1
+    },
+    {
+      "nivel": "dificil",
+      "shiur": 72,
+      "pregunta": "Si dice las tres berajot de besamim en el Bet HaKnéset y otra vez en la casa, en la noche, la mañana y la tarde, ¿cuántas berajot suma?",
+      "opciones": [
+        "18",
+        "9",
+        "12",
+        "6"
+      ],
+      "correcta": 0,
+      "explicacion": "Tres berajot de besamim (Boré minei, atzei e isvei besamim) en el Bet HaKnéset y otra vez en la casa: 6 en la noche, 12 con la mañana y 18 con la tarde. Con eso ya hizo la gran mayoría de las berajot que faltan.",
+      "puntos": 1
+    },
+    {
+      "nivel": "dificil",
+      "shiur": 72,
+      "pregunta": "¿Quién está obligado a la mitzvá de decir cien berajot?",
+      "opciones": [
+        "Hombres y mujeres por igual",
+        "Solo el que reza en minián",
+        "Las mujeres solo en Shabat",
+        "Los hombres; la mujer que quiere puede decirlas, pero no está obligada"
+      ],
+      "correcta": 3,
+      "explicacion": "\"Esta mitzvá es para hombres y no para mujeres: la mujer que quiere decir, bienvenido, pero no está obligada; el hombre está obligado.\"",
+      "puntos": 1
+    },
+    {
+      "nivel": "dificil",
+      "shiur": 73,
+      "pregunta": "¿Qué dijo el Rab de decir Haetz y Haadamá antes de netilat yadáyim en Shabat (para las cien berajot)?",
+      "opciones": [
+        "Se puede igual que entre semana",
+        "Es una gran discusión: entre semana no se puede, y en Shabat muchos lugares Sefaradim lo permiten",
+        "Todos los Rabanim lo prohíben, también en Shabat",
+        "Se puede, pero comiendo un kazait para decir berajá ajaroná"
+      ],
+      "correcta": 1,
+      "explicacion": "Mesonot y sheakol antes de netilat yadáyim, según todos, es bueno. Haetz y haadamá es una discusión grande: entre semana no se puede (no se aumentan berajot así nomás); en Shabat hay Rabanim que permiten y otros no; el minhag Sefaradí en muchos lugares lo permite, comiendo un pedacito chico, sin kazait.",
+      "puntos": 1
+    },
+    {
+      "nivel": "dificil",
+      "shiur": 73,
+      "pregunta": "Antes de netilat yadáyim, para decir Sheakol sobre el agua, ¿cuánto se toma?",
+      "opciones": [
+        "Un poquito; mejor ni siquiera un kazait, salvo que tenga mucha sed",
+        "Un revi'it, para poder decir Boré Nefashot",
+        "Un kazait exacto",
+        "Un vaso completo, para que valga la berajá"
+      ],
+      "correcta": 0,
+      "explicacion": "El agua: que no tome revi'it, porque entra en discusión si dice berajá ajaroná; mejor ni siquiera un kazait, a no ser que esté muy sediento; solo un poquito para la berajá.",
+      "puntos": 1
+    },
+    {
+      "nivel": "dificil",
+      "shiur": 74,
+      "pregunta": "¿Qué dijo el Rab de decir Birkat HaMazón antes del postre para bendecirlo aparte?",
+      "opciones": [
+        "Está permitido siempre, aunque el postre ya esté en la mesa",
+        "Lo mejor es comer antes de netilat yadáyim y además bendecir el postre después de Birkat HaMazón",
+        "Hay discusión; el que lo hace por su Rab, que no traigan el postre a la mesa antes",
+        "Está prohibido según todos: es berajá she'ená tzerijá"
+      ],
+      "correcta": 2,
+      "explicacion": "Es una discusión muy grande: otros dicen que provoca una berajá she'ená tzerijá. El que lo hace porque su Rab se lo permite, que no traigan el postre a la mesa antes. Hacer las dos cosas (comer antes de netilat y bendecir después de Birkat HaMazón) no está bien.",
+      "puntos": 1
+    }
+  ]
+}
