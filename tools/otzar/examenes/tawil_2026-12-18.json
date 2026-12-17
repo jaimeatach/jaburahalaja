@@ -1,0 +1,154 @@
+{
+  "titulo": "Examen semanal · Rab Yosef Tawil · Shiurim #75–#80",
+  "descripcion": "La seudá del día, visitar enfermos en Shabat, la puesta del sol, Baruj HaMavdil y la salida de Shabat. 10 preguntas sobre lo que dijo el Rab en las clases de la semana (13 al 18 de diciembre). ¡Mucha hatzlajá!",
+  "shiurim": [
+    75,
+    76,
+    77,
+    78,
+    79,
+    80
+  ],
+  "preguntas": [
+    {
+      "nivel": "dificil",
+      "shiur": 75,
+      "pregunta": "Para cumplir que la seudá del día sea más importante que la de la noche, ¿qué dijo el Rab en nombre del Maharshal?",
+      "opciones": [
+        "Hay que servir pescado en las tres seudot",
+        "Alcanza con una cosa que sea mejor de día que de noche",
+        "Hay que tener un plato más que en la noche",
+        "Hay que comer carne de día y pollo de noche"
+      ],
+      "correcta": 1,
+      "explicacion": "\"Dice el Maharshal que alcanza con una cosa\": por ejemplo el pescado de día y no de noche, o el Jamim/Cholent, o un pastel especial. Eso es kevod yom adif mi kevod laila.",
+      "puntos": 1
+    },
+    {
+      "nivel": "dificil",
+      "shiur": 75,
+      "pregunta": "Alguien quiere hacer la segunda seudá en el Bet HaKnéset (algo ligero) y la tercera en casa con pollo y carne. ¿Qué dijo el Rab?",
+      "opciones": [
+        "No se puede: la segunda tiene que ser la principal",
+        "Solo si en el Bet HaKnéset sirven Jamim",
+        "Solo bediavad, si ya lo hizo",
+        "Si hay necesidad, se puede: las dos son de día"
+      ],
+      "correcta": 3,
+      "explicacion": "Normalmente la segunda es en casa con todo y la tercera un poquito en el Bet HaKnéset, \"pero si hay necesidad, sí se puede, porque sof sof las dos son de día\", y eso también es kevod yom adif mi kevod laila.",
+      "puntos": 1
+    },
+    {
+      "nivel": "dificil",
+      "shiur": 76,
+      "pregunta": "Una persona va a visitar UNA sola vez a un pariente enfermo y puede ir en Shabat o el domingo. ¿Qué dijo el Rab?",
+      "opciones": [
+        "Mejor en Shabat, porque la mitzvá es más grande",
+        "Es igual: es una mitzvá grande cualquier día",
+        "Mejor el domingo, para no causarle llanto en Shabat",
+        "Mejor en Shabat, para alegrarlo en su día de descanso"
+      ],
+      "correcta": 2,
+      "explicacion": "Visitar a un enfermo o a alguien de luto es una mitzvá impresionantemente grande, pero si va una sola vez \"prefiero domingo que Shabat, porque le provoca sufrimiento, llanto\". Si hay necesidad, seguro se puede.",
+      "puntos": 1
+    },
+    {
+      "nivel": "dificil",
+      "shiur": 76,
+      "pregunta": "¿Qué se le dice en Shabat a un ENFERMO cuando se lo visita?",
+      "opciones": [
+        "\"Shabat hi milizok urfuá krová lavó\"",
+        "\"Refuá shelemá\", como entre semana",
+        "\"Shabat shalom umeboraj\" y nada más",
+        "\"Shabat hi milinajem venejamá krová lavó\""
+      ],
+      "correcta": 0,
+      "explicacion": "En Shabat no se dice refuá shelemá; se dice \"Shabat hi milizok urfuá krová lavó\": hoy no podemos gritar y sufrir, pero la refuá va a llegar enseguida. \"Shabat hi milinajem…\" es lo que algunos dicen al que está de luto.",
+      "puntos": 1
+    },
+    {
+      "nivel": "dificil",
+      "shiur": 77,
+      "pregunta": "Alguien empezó la seudá shelishit con FRUTAS antes de la puesta del sol (sin pan). Se pone el sol. ¿Qué hace?",
+      "opciones": [
+        "Puede seguir, porque empezó antes de la puesta del sol",
+        "Puede seguir solo los primeros 15 minutos",
+        "Puede seguir si dice Baruj HaMavdil",
+        "Debe parar: según la mayoría, con frutas no se considera que ya estaba comiendo"
+      ],
+      "correcta": 3,
+      "explicacion": "Si estaba comiendo seudá shelishit puede seguir, pero la mayoría de las opiniones sostienen que con frutas (como en algunos Bet HaKnéset que sirven frutas) no se considera que ya estaba comiendo: al ponerse el sol debe parar. Con pan sí sigue; con mezonot hay quienes permiten.",
+      "puntos": 1
+    },
+    {
+      "nivel": "dificil",
+      "shiur": 77,
+      "pregunta": "Alguien no hizo seudá shelishit y ya se puso el sol. ¿Hasta cuándo se le puede aligerar para que haga netilat yadáyim y coma?",
+      "opciones": [
+        "Hasta los 35 minutos, la salida de las estrellas",
+        "Los primeros 15 minutos después de la puesta del sol, y es bediavad",
+        "Hasta los 45 minutos",
+        "No se le puede aligerar nada"
+      ],
+      "correcta": 1,
+      "explicacion": "\"Se puede aligerar sobre él… los primeros 15 minutos después de la puesta del sol\": que se apure a hacer la mitzvá de los Jajamim y coma. Pero esto es bediavad: desde el principio hay que cuidarse de empezar antes de la puesta del sol.",
+      "puntos": 1
+    },
+    {
+      "nivel": "dificil",
+      "shiur": 78,
+      "pregunta": "Una mujer en casa dijo \"Baruj HaMavdil ben kodesh lejol\" para poder bañar al niño. ¿Desde cuándo le sirve?",
+      "opciones": [
+        "Solo desde que salieron las estrellas",
+        "Desde la puesta del sol",
+        "Desde 15 minutos después de la puesta del sol",
+        "Desde que su esposo terminó Arvit"
+      ],
+      "correcta": 0,
+      "explicacion": "Baruj HaMavdil permite hacer melajot \"sino cuando ya salieron las estrellas. Todo el tiempo que no salieron las estrellas, nunca se puede hacer ninguna melajá de ninguna manera\". En esto mujeres y hombres es lo mismo.",
+      "puntos": 1
+    },
+    {
+      "nivel": "dificil",
+      "shiur": 78,
+      "pregunta": "Según el Rab, ¿quién explica que al decir \"Baruj HaMavdil\" uno está acompañando a la reina, a la novia, que es el Shabat?",
+      "opciones": [
+        "El Shulján Aruj",
+        "Rabenu Tam",
+        "Rashi",
+        "El Maharshal"
+      ],
+      "correcta": 2,
+      "explicacion": "El Shulján Aruj aligera y permite hacer melajot con decir Baruj HaMavdil ben kodesh lejol; y \"explica Rashi que al decir esas palabras está acompañando a la reina, a la novia, que es el Shabat Malketá\".",
+      "puntos": 1
+    },
+    {
+      "nivel": "dificil",
+      "shiur": 79,
+      "pregunta": "Si la puesta del sol es a las 6:00, ¿a qué hora es la salida de las estrellas según Rabenu Tam?",
+      "opciones": [
+        "6:35",
+        "6:45",
+        "7:00",
+        "7:12"
+      ],
+      "correcta": 3,
+      "explicacion": "Rabenu Tam dice que la salida de las estrellas es 72 minutos después de la puesta del sol: \"si la puesta del sol es a las seis, recién a las siete y doce\". Hay quienes acostumbran 35 y quienes 45 minutos.",
+      "puntos": 1
+    },
+    {
+      "nivel": "dificil",
+      "shiur": 80,
+      "pregunta": "¿Se puede tomar AGUA antes de Havdalá en un caso de necesidad?",
+      "opciones": [
+        "Sí, si ya dijo Atá Jonantanu en la Amidá",
+        "En Motzaei Kipur sí; en Motzaei Shabat no",
+        "No, nunca, ni en Motzaei Kipur",
+        "Sí, si ya dijo Baruj HaMavdil"
+      ],
+      "correcta": 1,
+      "explicacion": "Tomar agua, hay quienes permiten, pero es bueno abstenerse. En Motzaei Kipur, cuando el esposo tarda en llegar del Bet HaKnéset, se puede permitir tomar agua después de la salida de las estrellas; en Motzaei Shabat no hay mucha necesidad, \"no hay motivo\", aunque haya dicho Atá Jonantanu o Baruj HaMavdil.",
+      "puntos": 1
+    }
+  ]
+}
