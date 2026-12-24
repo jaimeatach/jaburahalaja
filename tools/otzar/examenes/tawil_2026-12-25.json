@@ -1,0 +1,154 @@
+{
+  "titulo": "Examen semanal · Rab Yosef Tawil · Shiurim #81–#86",
+  "descripcion": "La Havdalá: Atá Jonantanu, la copa, los besamim, Boré meoré haesh y HaMavdil. 10 preguntas sobre lo que dijo el Rab en las clases de la semana (20 al 25 de diciembre). ¡Mucha hatzlajá!",
+  "shiurim": [
+    81,
+    82,
+    83,
+    84,
+    85,
+    86
+  ],
+  "preguntas": [
+    {
+      "nivel": "dificil",
+      "shiur": 81,
+      "pregunta": "¿Qué pasuk citó el Rab como fuente para recordar el Shabat también cuando SALE (Havdalá)?",
+      "opciones": [
+        "\"Shamor et yom haShabat lekadeshó\"",
+        "\"Vekarata laShabat óneg\"",
+        "\"Zajor et yom haShabat\"",
+        "\"Nazkirá dodeja miyáyin\""
+      ],
+      "correcta": 2,
+      "explicacion": "La Torá dijo \"Zajor et yom haShabat\": recuerda el Shabat cuando entra y cuando sale; cuando sale lo recordamos con la Havdalá (Atá Jonantanu en la Amidá es Havdalá). \"Nazkirá dodeja miyáyin\" lo citó para hacer el Kidush con vino.",
+      "puntos": 1
+    },
+    {
+      "nivel": "dificil",
+      "shiur": 82,
+      "pregunta": "Al hacer Havdalá, ¿cuánto se levanta la copa de la mesa?",
+      "opciones": [
+        "Un tefaj, unos 10 centímetros",
+        "Unos 3 centímetros, un dedo",
+        "Un tefaj y medio, unos 15 centímetros",
+        "Dos tefajim, unos 24 centímetros"
+      ],
+      "correcta": 0,
+      "explicacion": "\"Llenamos el vaso de vino, después de haber lavado el vaso, y levantamos un tefaj de la mesa. Diez centímetros lo alzamos.\"",
+      "puntos": 1
+    },
+    {
+      "nivel": "dificil",
+      "shiur": 82,
+      "pregunta": "¿Qué dijo el Rab de los pesukim que se dicen antes de Boré Perí HaGuefen en la Havdalá?",
+      "opciones": [
+        "Son obligatorios porque son simán tov para la semana",
+        "Solo los puede saltar un niño",
+        "Se pueden saltar solo si se hace la Havdalá con jugo de uva",
+        "No son obligatorios: la Havdalá empieza en Boré Perí HaGuefen"
+      ],
+      "correcta": 3,
+      "explicacion": "Se acostumbra decir pesukim de berajá porque es el principio de la semana, \"pero esos pesukim no es obligatorio decirlos\"; por ejemplo cuando niños hacen Havdalá. \"La Havdalá comienza de Boré Perí HaGuefen.\"",
+      "puntos": 1
+    },
+    {
+      "nivel": "dificil",
+      "shiur": 83,
+      "pregunta": "Un sefaradí raspa un poquito un limón para que salga el olor. ¿Qué berajá dice?",
+      "opciones": [
+        "Boré atzé besamim",
+        "Hanotén reaj tov bapeirot",
+        "Boré isbé besamim",
+        "Boré minei besamim"
+      ],
+      "correcta": 1,
+      "explicacion": "Por el limón raspado se dice \"hanotén reaj tov bapeirot\", porque es una fruta que da buen olor. Atzé besamim es para lo que crece en árbol o arbusto (como la rosa), isbé besamim para plantas y minei besamim incluye todos los perfumes.",
+      "puntos": 1
+    },
+    {
+      "nivel": "dificil",
+      "shiur": 83,
+      "pregunta": "Para un sefaradí, ¿qué berajá sirve cuando tiene DUDA de qué berajá lleva un perfume?",
+      "opciones": [
+        "Boré atzé besamim, porque la mayoría viene de árboles",
+        "Hanotén reaj tov bapeirot",
+        "Boré minei besamim, que incluye todos los perfumes",
+        "No dice berajá por la duda"
+      ],
+      "correcta": 2,
+      "explicacion": "\"Esta berajá incluye todos los perfumes, y es como Sheakol nihyá bidbaró para todas las comidas… por eso, cualquier duda, decimos Boré minei besamim.\"",
+      "puntos": 1
+    },
+    {
+      "nivel": "dificil",
+      "shiur": 84,
+      "pregunta": "¿Por qué se dice Boré meoré haesh en Motzaei Shabat?",
+      "opciones": [
+        "Porque en Shabat estaba prohibido el fuego y ahora se vuelve a permitir",
+        "Porque la luz de la vela hace bien a los ojos",
+        "Porque con el fuego se despide a la Shabat Malketá",
+        "Porque Adam HaRishón creó el fuego en Motzaei Shabat"
+      ],
+      "correcta": 3,
+      "explicacion": "\"Esta la bendecimos porque recordamos que Adam HaRishón creó el fuego en Motzaei Shabat; entonces es como una creación nueva.\" Que verla hace bien a los ojos lo dijo aparte.",
+      "puntos": 1
+    },
+    {
+      "nivel": "dificil",
+      "shiur": 84,
+      "pregunta": "Alguien hace Havdalá sin apagar las luces eléctricas de la casa. ¿Qué dijo el Rab?",
+      "opciones": [
+        "Basta con que se acerque a la vela",
+        "No puede decir Boré meoré haesh hasta que apague la luz",
+        "Basta con mirar la vela desde donde está",
+        "Si no vio la sombra de su dedo en la palma, no cumplió"
+      ],
+      "correcta": 0,
+      "explicacion": "Muchos apagan las luces para que se vea mejor la vela; \"si no la apaga, debe acercarse a la vela y ya se considera que tiene provecho\". Aunque no vio su mano, al estar cerca cumplió la berajá.",
+      "puntos": 1
+    },
+    {
+      "nivel": "dificil",
+      "shiur": 85,
+      "pregunta": "Las mujeres en la Ezrat Nashim ven la vela de Havdalá solo a través de un vidrio. ¿Qué se hace?",
+      "opciones": [
+        "Pueden decir la berajá igual, como con lentes",
+        "Hay que llevarles un fuego a la Ezrat Nashim",
+        "Salen con ver el reflejo de la vela",
+        "No dicen Boré meoré haesh: las mujeres no están obligadas"
+      ],
+      "correcta": 1,
+      "explicacion": "No puede haber nada entre el fuego y la persona: detrás de un vidrio no se dice la berajá (los lentes no interfieren, son parte de la persona). En la Ezrat Nashim hay que llevar un fuego para que no haya nada entre el fuego y las mujeres.",
+      "puntos": 1
+    },
+    {
+      "nivel": "dificil",
+      "shiur": 85,
+      "pregunta": "Motzaei Kipur que cae entre semana: ¿sobre qué fuego se dice Boré meoré haesh?",
+      "opciones": [
+        "Sobre cualquier fuego nuevo, igual que en Motzaei Shabat",
+        "Sobre cualquier fuego, pero solo si tiene dos mechas",
+        "No se dice: como en Motzaei Shabat, no hay obligación de conseguir fuego",
+        "Solo sobre un fuego encendido desde antes de Kipur"
+      ],
+      "correcta": 3,
+      "explicacion": "En Motzaei Kipur sí hay obligación de conseguir fuego, y tiene que haber estado encendido desde antes de Kipur (se deja una veladora); sobre un fuego nuevo no se dice. Si Kipur cae en Shabat, hay quienes lo permiten. En Motzaei Shabat, si no tiene besamim o fuego, no está obligado a comprarlos.",
+      "puntos": 1
+    },
+    {
+      "nivel": "dificil",
+      "shiur": 86,
+      "pregunta": "Alguien llegó tarde y solo escuchó la cuarta berajá, HaMavdil ben kodesh lejol. ¿Qué dijo el Rab?",
+      "opciones": [
+        "No salió: tiene que escuchar toda la Havdalá",
+        "Ya salió y puede tomar del vino como los demás",
+        "Ya salió, pero que no tome del vino",
+        "Salió solo de la Havdalá, y ya no puede decir besamim ni fuego"
+      ],
+      "correcta": 2,
+      "explicacion": "HaMavdil es la berajá principal: el que escuchó solo la cuarta ya salió; \"eso sí, que no tome el vino\"; después que busque perfume y fuego y diga las berajot, aunque sea sin copa de vino.",
+      "puntos": 1
+    }
+  ]
+}
