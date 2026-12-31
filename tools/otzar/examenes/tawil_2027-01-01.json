@@ -1,0 +1,154 @@
+{
+  "titulo": "Examen semanal · Rab Yosef Tawil · Shiurim #87–#92",
+  "descripcion": "Muktzé: por qué se prohibió, majmat gufó, majmat jesarón kis y kli shemelajtó leisur. 10 preguntas sobre lo que dijo el Rab en las clases de la semana (27 de diciembre al 1 de enero). ¡Mucha hatzlajá!",
+  "shiurim": [
+    87,
+    88,
+    89,
+    90,
+    91,
+    92
+  ],
+  "preguntas": [
+    {
+      "nivel": "dificil",
+      "shiur": 87,
+      "pregunta": "¿Cuáles son los dos motivos que dio el Rab para la prohibición de muktzé?",
+      "opciones": [
+        "Que la persona descanse y que no llegue a cocinar",
+        "Que la persona descanse y que se acuerde de no cargar a la calle",
+        "Que no se rompan objetos y que se acuerde de no cargar a la calle",
+        "Que no llegue a encender fuego y que honre el Shabat"
+      ],
+      "correcta": 1,
+      "explicacion": "Shabat es para descansar, no para acomodar la casa o la tienda; por eso los Jajamim prohibieron mover muchas cosas. Otro motivo: al pensar dentro de la casa qué se mueve y qué no, se acuerda de no sacar cosas a la calle, que está prohibido de la Torá.",
+      "puntos": 1
+    },
+    {
+      "nivel": "dificil",
+      "shiur": 88,
+      "pregunta": "Alguien necesita una piedra en Shabat para romper una nuez. ¿Qué dijo el Rab?",
+      "opciones": [
+        "Se puede, porque la usa para algo permitido",
+        "Se puede si la necesita y no tiene otra cosa",
+        "Se puede si estaba en la mesa desde antes de Shabat",
+        "No se puede mover de ninguna manera, aunque la necesite"
+      ],
+      "correcta": 3,
+      "explicacion": "La piedra es muktzé majmat gufó: no tiene ningún uso. Ahí no hay limitación a la prohibición: por cualquier motivo no se puede mover directamente, \"aunque la necesite para romper una nuez\".",
+      "puntos": 1
+    },
+    {
+      "nivel": "dificil",
+      "shiur": 88,
+      "pregunta": "Un perro va caminando solo en Shabat y su dueño lo lleva de la correa. ¿Qué dijo el Rab?",
+      "opciones": [
+        "Puede llevarlo de la correa, pero no empujarlo",
+        "No puede ni tocar la correa, porque el perro es muktzé",
+        "Puede alzarlo si es un animal tahor",
+        "Puede empujarlo suavemente, pero no alzarlo"
+      ],
+      "correcta": 0,
+      "explicacion": "El animal es muktzé (en Shabat no se le puede hacer shejitá, a diferencia de Yom Tov). \"Si va caminando solito no tengo problema, aunque yo lo agarre de la correa\"; pero empujarlo o alzarlo está prohibido.",
+      "puntos": 1
+    },
+    {
+      "nivel": "dificil",
+      "shiur": 89,
+      "pregunta": "Según la Gemará, ¿qué pasa con la leña en Yom Tov y en Shabat?",
+      "opciones": [
+        "Es muktzé majmat gufó también en Yom Tov",
+        "En Shabat es kli shemelajtó leisur",
+        "En Shabat es muktzé majmat gufó",
+        "En Shabat es muktzé majmat jesarón kis"
+      ],
+      "correcta": 2,
+      "explicacion": "\"La leña en Yom Tov está permitida, porque se puede prender fuego\". En Shabat no se puede prender fuego y está para quemarse, no es un objeto que se use una, dos, tres veces: es muktzé majmat gufó, como los cerillos.",
+      "puntos": 1
+    },
+    {
+      "nivel": "dificil",
+      "shiur": 89,
+      "pregunta": "¿Cuál de estos dio el Rab como ejemplo de muktzé majmat gufó?",
+      "opciones": [
+        "Unas tijeras",
+        "Un clavo",
+        "Un pasaporte",
+        "Un cuadro valioso colgado en la pared"
+      ],
+      "correcta": 1,
+      "explicacion": "Dentro de majmat gufó entran la leña, los cerillos, una comida prohibida de provecho (el vino que no se puede tomar, carne con leche, orlá) y también un clavo. Las tijeras son kli shemelajtó leisur; el pasaporte y el cuadro, majmat jesarón kis.",
+      "puntos": 1
+    },
+    {
+      "nivel": "dificil",
+      "shiur": 90,
+      "pregunta": "¿Por qué el Rab dijo que un pasaporte es muktzé majmat jesarón kis, aunque no sea muy caro?",
+      "opciones": [
+        "Porque usarlo está prohibido de la Torá en Shabat",
+        "Porque no tiene ningún uso en Shabat, como una piedra",
+        "Porque es un documento de valor, aunque no se rompa",
+        "Porque se rompe fácil y se guarda hasta viajar"
+      ],
+      "correcta": 3,
+      "explicacion": "Un pasaporte, \"aunque no sea muy caro… es algo que se puede romper, son hojas, entonces la persona lo guarda… ya cuando necesite viajar lo saca y lo usa\".",
+      "puntos": 1
+    },
+    {
+      "nivel": "dificil",
+      "shiur": 91,
+      "pregunta": "Alguien tiene un reloj Rolex muy caro, o una copa de cristal muy cara. ¿Es muktzé majmat jesarón kis?",
+      "opciones": [
+        "No, porque está permitido usarlos en Shabat",
+        "Sí, porque son muy caros y los cuida",
+        "Solo si los guarda en una caja fuerte",
+        "Solo la copa, porque es frágil"
+      ],
+      "correcta": 0,
+      "explicacion": "Para muktzé majmat jesarón kis hacen falta dos condiciones: que su uso esté prohibido en Shabat, y que la persona le fije un lugar por ser frágil o costoso. La copa y el Rolex se pueden usar en Shabat: no son muktzé.",
+      "puntos": 1
+    },
+    {
+      "nivel": "dificil",
+      "shiur": 91,
+      "pregunta": "¿Es el celular muktzé majmat jesarón kis?",
+      "opciones": [
+        "Sí, siempre, porque tiene mucha información",
+        "No: siempre es kli shemelajtó leisur",
+        "Depende de cómo lo cuida cada persona",
+        "No, porque hoy en día los celulares son baratos"
+      ],
+      "correcta": 2,
+      "explicacion": "\"Este muktzé depende de cada uno\": el que cuida su celular para que no lo toque nadie, para su trabajo, para él es jesarón kis. Muchas mamás se lo dan a los hijos para ver videos: para ella no es jesarón kis (es otro muktzé, que vamos a estudiar).",
+      "puntos": 1
+    },
+    {
+      "nivel": "dificil",
+      "shiur": 92,
+      "pregunta": "¿Por qué, después de muchos años, los Jajamim agregaron más clases de muktzé?",
+      "opciones": [
+        "Porque la gente cargaba cosas a la calle",
+        "Porque Shabat es para descansar y no para acomodar la casa",
+        "Porque se rompían muchos objetos valiosos en Shabat",
+        "Porque en Israel estaba bajando mucho el cuidado del Shabat"
+      ],
+      "correcta": 3,
+      "explicacion": "Vieron los Jajamim que en Israel estaba bajando mucho el cuidado del Shabat, y agravaron para que entiendan que Shabat es grave; con el tiempo aligeraron un poco, pero quedaron muchas cosas prohibidas. Descansar y no cargar son los motivos del muktzé original.",
+      "puntos": 1
+    },
+    {
+      "nivel": "dificil",
+      "shiur": 92,
+      "pregunta": "En Shabat hay unas tijeras sobre la silla donde se quiere sentar. ¿Qué dijo el Rab?",
+      "opciones": [
+        "No las puede mover: son muktzé majmat gufó",
+        "Las puede quitar con la mano, porque necesita su lugar",
+        "Solo las puede mover si las va a usar para cortar comida",
+        "Solo las puede quitar sin usar la mano"
+      ],
+      "correcta": 1,
+      "explicacion": "Las tijeras son kli shemelajtó leisur: se pueden mover para usarlas en algo permitido (cortar comida) o porque necesita su lugar: \"si las tijeras están en la silla cuando me siento… las puedo con la mano sacarlas y ponerlas en algún lugar que no me moleste\".",
+      "puntos": 1
+    }
+  ]
+}
