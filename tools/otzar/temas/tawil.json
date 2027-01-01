@@ -66,5 +66,11 @@
   {"n": 90, "titulo": "Muktzé majmat jesarón kis", "archivo": "#90- Encendido de Velas (70) (2).mp3"},
   {"n": 91, "titulo": "¿El celular es muktzé majmat jesarón kis?", "archivo": "#91- Encendido de Velas (71).mp3"},
   {"n": 92, "titulo": "Kli shemelajtó leisur, el tercer nivel", "archivo": "#92- Encendido de Velas (72).mp3"},
-  {"quitar": ["#88- Encendido de Velas (68).mp3", "#89- Encendido de Velas (69).mp3", "#90- Encendido de Velas (70).mp3", "#91- Encendido de Velas (71) (2).mp3", "#87- Encendido de Velas (67).mp3", "#93- Encendido de Velas (73).mp3", "#92- Encendido de Velas (72) (2).mp3"]}
+  {"quitar": ["#88- Encendido de Velas (68).mp3", "#89- Encendido de Velas (69).mp3", "#90- Encendido de Velas (70).mp3", "#91- Encendido de Velas (71) (2).mp3", "#87- Encendido de Velas (67).mp3", "#93- Encendido de Velas (73).mp3", "#92- Encendido de Velas (72) (2).mp3"]},
+  {"n": 93, "titulo": "Corta uñas y control remoto: ¿son muktzé?", "archivo": "#93- Encendido de Velas (73) (2).mp3"},
+  {"n": 94, "titulo": "Silla, mesa y cubiertos: kli shemelajtó leheter", "archivo": "#94- Encendido de Velas (74).mp3"},
+  {"n": 95, "titulo": "Mover muktzé con el cuerpo", "archivo": "#95- Encendido de Velas (75).mp3"},
+  {"n": 96, "titulo": "Mover muktzé por medio de otra cosa", "archivo": "#96- Encendido de Velas (76).mp3"},
+  {"n": 98, "titulo": "Mover muktzé por medio de un goy", "archivo": "#98- Encendido de Velas (78).mp3"},
+  {"quitar": ["#97- Encendido de Velas (77).mp3"]}
 ]
